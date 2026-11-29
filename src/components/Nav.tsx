@@ -54,8 +54,8 @@ export default function Nav() {
     <header className="bandeau">
       <div className="bandeau-ligne">
         <Link to="/" className="marque">
-          {/* Même dessin que l'icône d'onglet (public/favicon.svg) */}
-          <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
+          {/* Logo de la charte (public/logo.png), aussi utilisé comme icône d'onglet */}
+          <img className="logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
           Waterpearl Harp
         </Link>
         <div className={classes.filter(Boolean).join(' ')}>
