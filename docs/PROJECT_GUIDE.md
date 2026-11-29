@@ -117,13 +117,15 @@ automatiquement `routes.ts` : pas besoin de les modifier.
 
 ## 8. Couleurs et style
 
-Le design reprend celui du site Wix Waterpearl Harpe : bandeau turquoise,
-fond bleu très pâle, textes en italique.
+Le design suit la charte graphique « Brandboard Waterpearl Harp ».
 
 - Couleurs et polices : en haut de `src/style.css` (bloc `:root`).
-- Polices : **Playfair Display** (grand titre) et **Libre Baskerville**
-  (menu, texte), installées via npm (`@fontsource/...`) et importées dans
-  `src/main.tsx` : elles sont intégrées au site, sans service externe.
+- Palette : Bleu océan `#496c71`, Bleu turquoise `#8fafab`, Écume `#d1e0dd`,
+  Beige `#d7cfc0`, Nacre `#f4f2eb`.
+- Police : **Cormorant** partout (medium pour les titres, regular et
+  italique pour les paragraphes), installée via npm (`@fontsource/cormorant`)
+  et importée dans `src/main.tsx` : elle est intégrée au site, sans service
+  externe.
 - Images pas encore fournies : emplacements vides (classe `image-vide`),
   à remplacer par `<img src={img('...')} />`.
 

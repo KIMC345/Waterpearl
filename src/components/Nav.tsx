@@ -56,7 +56,7 @@ export default function Nav() {
         <Link to="/" className="marque">
           {/* Même dessin que l'icône d'onglet (public/favicon.svg) */}
           <img className="logo" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
-          Waterpearl Harpe
+          Waterpearl Harp
         </Link>
         <div className={classes.filter(Boolean).join(' ')}>
           <button
