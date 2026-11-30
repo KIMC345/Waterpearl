@@ -623,6 +623,53 @@ main p {
 /* Emplacement d'image en attendant les vraies photos */
 .image-vide { background: var(--image-vide); }
 
+/* ---------- Page Projets ---------- */
+.projets {
+  font-family: var(--police-lecture);
+}
+
+.projets h2 {
+  margin: 2.5rem 0 1rem;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.projets h3 {
+  margin: 0 0 1rem;
+  font-weight: 500;
+  font-size: 1.6rem;
+}
+
+.projets p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.projets-intro p { text-align: center; }
+
+.projet-date { text-align: center; }
+
+.projet-photo {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 1.5rem auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
+}
+
+/* Photo à venir : même format qu'une photo en paysage */
+div.projet-photo { aspect-ratio: 3 / 2; }
+
+/* Photo en hauteur : moins large pour ne pas prendre tout l'écran */
+.projet-photo[src*='energie'] { max-width: 400px; }
+
+.projet-etape {
+  margin: 3.5rem 0 0;
+}
+
 /* ---------- Pages de contenu ---------- */
 .page {
   max-width: 800px;

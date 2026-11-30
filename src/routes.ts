@@ -4,7 +4,7 @@
 // Pour ajouter une page : ajoutez-la ici, puis son composant dans App.tsx.
 export const ROUTES = [
   { path: '/', title: 'Accueil' },
-  { path: '/harpe-therapie', title: 'Harpe thérapie' },
+  { path: '/harpe-therapie', title: 'Prestations' },
   { path: '/projets', title: 'Projets' },
   { path: '/harp-sheets', title: 'Partitions' },
   // Page retirée pour l'instant (fichier gardé : src/pages/AudioVideos.tsx).
