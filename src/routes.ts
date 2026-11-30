@@ -6,8 +6,10 @@ export const ROUTES = [
   { path: '/', title: 'Accueil' },
   { path: '/harpe-therapie', title: 'Harpe thérapie' },
   { path: '/projets', title: 'Projets' },
-  { path: '/harp-sheets', title: 'Harp sheets' },
-  { path: '/audio-videos', title: 'Audio et vidéos' },
+  { path: '/harp-sheets', title: 'Partitions' },
+  // Page retirée pour l'instant (fichier gardé : src/pages/AudioVideos.tsx).
+  // Pour la remettre : décommenter cette ligne et les deux lignes dans App.tsx.
+  // { path: '/audio-videos', title: 'Audio et vidéos' },
   { path: '/bio', title: 'Bio' },
 ] as const
 

@@ -6,7 +6,7 @@ import Home from './pages/Home.tsx'
 import HarpeTherapie from './pages/HarpeTherapie.tsx'
 import Projets from './pages/Projets.tsx'
 import HarpSheets from './pages/HarpSheets.tsx'
-import AudioVideos from './pages/AudioVideos.tsx'
+// import AudioVideos from './pages/AudioVideos.tsx' // page retirée pour l'instant
 import Bio from './pages/Bio.tsx'
 
 // Un composant par page de routes.ts. TypeScript signale une erreur
@@ -16,7 +16,7 @@ const PAGES: Record<RoutePath, ComponentType> = {
   '/harpe-therapie': HarpeTherapie,
   '/projets': Projets,
   '/harp-sheets': HarpSheets,
-  '/audio-videos': AudioVideos,
+  // '/audio-videos': AudioVideos,
   '/bio': Bio,
 }
 
