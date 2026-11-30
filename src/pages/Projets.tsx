@@ -1,13 +1,39 @@
+import { useState } from 'react'
 import { img } from '../image.ts'
 
 // Photos de la série « La harpe thérapie mise en image », dans l'ordre d'affichage.
-// "image" : fichier dans public/images/ (laisser vide tant que la photo manque) ;
-// "alt" : description de la photo.
+// Chaque photo se retourne quand on clique dessus : le texte est au verso.
+// "image" : fichier dans public/images/ ; "alt" : description de la photo.
 type Photo = {
   titre: string
   texte: string
-  image?: string
-  alt?: string
+  image: string
+  alt: string
+}
+
+// Photo qui se retourne au clic pour montrer le texte au dos.
+function PhotoRetournable({ photo }: { photo: Photo }) {
+  const [retournee, setRetournee] = useState(false)
+  return (
+    <>
+      <button
+        type="button"
+        className={`carte-flip${retournee ? ' retournee' : ''}`}
+        aria-pressed={retournee}
+        onClick={() => setRetournee(!retournee)}
+      >
+        <span className="carte-flip-interieur">
+          <img className="carte-face" src={img(photo.image)} alt={photo.alt} />
+          <span className="carte-face carte-dos">
+            <span>{photo.texte}</span>
+          </span>
+        </span>
+      </button>
+      <p className="carte-flip-aide">
+        {retournee ? 'Cliquez pour revoir la photo' : 'Cliquez sur la photo pour lire le texte'}
+      </p>
+    </>
+  )
 }
 
 const PHOTOS: Photo[] = [
@@ -44,10 +70,9 @@ const PHOTOS: Photo[] = [
 export default function Projets() {
   return (
     <div className="page projets">
-      <h1 className="titre-page">Projets</h1>
+      <h1 className="titre-page">La harpe, source de création et tisseuse de liens</h1>
 
       <section className="projets-intro">
-        <h2>La harpe, source de création et tisseuse de liens</h2>
         <p>
           Avec ma compagne la harpe, je suis allée à la rencontre de personnes exceptionnelles,
           rencontres qui ont abouti à de magnifiques collaborations que j'ai la joie de partager
@@ -80,12 +105,7 @@ export default function Projets() {
         {PHOTOS.map((photo) => (
           <figure key={photo.titre} className="projet-etape">
             <h3>{photo.titre}</h3>
-            {photo.image ? (
-              <img className="projet-photo" src={img(photo.image)} alt={photo.alt ?? ''} />
-            ) : (
-              <div className="projet-photo image-vide" role="img" aria-label="Photo à venir" />
-            )}
-            <p>{photo.texte}</p>
+            <PhotoRetournable photo={photo} />
           </figure>
         ))}
       </section>

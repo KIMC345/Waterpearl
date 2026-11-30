@@ -660,14 +660,82 @@ main p {
   box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
 }
 
-/* Photo à venir : même format qu'une photo en paysage */
-div.projet-photo { aspect-ratio: 3 / 2; }
-
-/* Photo en hauteur : moins large pour ne pas prendre tout l'écran */
-.projet-photo[src*='energie'] { max-width: 400px; }
-
 .projet-etape {
   margin: 3.5rem 0 0;
+}
+
+.projet-etape h3 { text-align: center; }
+
+/* Photo qui se retourne au clic : la photo devant, le texte au dos */
+.carte-flip {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1500px;
+  font: inherit;
+  color: inherit;
+}
+
+/* Photo en hauteur : moins large pour ne pas prendre tout l'écran */
+.carte-flip:has(img[src*='energie']) { max-width: 400px; }
+
+.carte-flip-interieur {
+  position: relative;
+  display: block;
+  transition: transform 0.7s ease;
+  transform-style: preserve-3d;
+}
+
+.carte-flip.retournee .carte-flip-interieur { transform: rotateY(180deg); }
+
+.carte-face {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.carte-dos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  background: var(--creme);
+  transform: rotateY(180deg);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Si le texte est plus long que la photo, il commence en haut et défile */
+.carte-dos > span { margin: auto 0; }
+
+.carte-flip:focus-visible { outline: 2px solid var(--bleu-lien); outline-offset: 4px; }
+
+.carte-flip-aide {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-size: 0.95rem !important;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+  .carte-dos { padding: 1rem; font-size: 0.95rem; line-height: 1.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte-flip-interieur { transition: none; }
 }
 
 /* ---------- Pages de contenu ---------- */
