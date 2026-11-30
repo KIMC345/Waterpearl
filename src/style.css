@@ -406,8 +406,12 @@ main p {
 
 .bio-photo {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  max-width: 240px;
+  aspect-ratio: 1;
+  border-radius: 50%;
   object-fit: cover;
+  object-position: center 30%;
+  justify-self: center;
 }
 
 .bio-bonjour h2,
@@ -448,6 +452,28 @@ main p {
   margin: 0 0 1.4rem;
   font-size: 1.15rem;
   line-height: 1.5;
+}
+
+/* Formation : listes sous « Mon histoire » */
+.bio-formation h3 {
+  margin: 2.2rem 0 0.8rem;
+  font-weight: 500;
+  font-size: 1.7rem;
+}
+
+.bio-formation ul {
+  margin: 0;
+  padding-left: 1.3rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.bio-formation li { margin-bottom: 0.8rem; }
+
+.bio-formation .bio-formation-note {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  font-style: italic;
 }
 
 @media (max-width: 900px) {

@@ -1,35 +1,4 @@
-import type { ReactNode } from 'react'
-
-// Liens des réseaux sociaux : à remplir avec les vraies adresses.
-// Tant qu'une adresse est vide, l'icône s'affiche sans lien.
-const FACEBOOK = ''
-const INSTAGRAM = ''
-
-function IconeFacebook() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14 8h3V4h-3c-2.8 0-4.5 1.9-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V9c0-.6.4-1 1-1z" />
-    </svg>
-  )
-}
-
-function IconeInstagram() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="17.3" cy="6.7" r="1.3" />
-    </svg>
-  )
-}
-
-function Reseau({ url, nom, children }: { url: string; nom: string; children: ReactNode }) {
-  return url ? (
-    <a href={url} target="_blank" rel="noreferrer" aria-label={nom}>{children}</a>
-  ) : (
-    <span title={`${nom} (lien à ajouter)`}>{children}</span>
-  )
-}
+import { img } from '../image.ts'
 
 export default function Bio() {
   return (
@@ -37,11 +6,9 @@ export default function Bio() {
       <h1 className="titre-page">Bio</h1>
 
       <section className="bio-haut">
-        {/* Photo à venir : remplacer par <img className="bio-photo" src={img('...')} alt="..." /> */}
-        <div className="bio-photo image-vide" role="img" aria-label="Photo à venir" />
+        <img className="bio-photo" src={img('bio-portrait.png')} alt="Portrait de Kimberlyne" />
 
         <div className="bio-bonjour">
-          <h2>Bonjour !</h2>
           <p>
             Bienvenue sur mon site ! En tant que praticienne en harpe thérapie, je suis
             profondément passionnée par toutes les formes d’art qui favorisent des échanges
@@ -53,10 +20,6 @@ export default function Bio() {
             d’applications. Si vous souhaitez explorer cette pratique, je serai ravie de discuter
             de vos besoins et de votre projet.
           </p>
-          <div className="bio-reseaux">
-            <Reseau url={FACEBOOK} nom="Facebook"><IconeFacebook /></Reseau>
-            <Reseau url={INSTAGRAM} nom="Instagram"><IconeInstagram /></Reseau>
-          </div>
         </div>
       </section>
 
@@ -83,6 +46,39 @@ export default function Bio() {
           qui, comme moi, ressentent le besoin de se connecter différemment, à travers la
           vibration profonde qu’apportent la musique et le son.
         </p>
+      </section>
+
+      <section className="bio-histoire bio-formation">
+        <h2>Diplômes</h2>
+        <ul>
+          <li>
+            Diplômée en harpe thérapie (2024) et certifiée par le National Standards Board for
+            Therapeutic Musicians – IHTP Practitioners – World
+          </li>
+          <li>
+            Attestation en soin restructurant (2025)
+            <p className="bio-formation-note">
+              Les soins restructurants sont une approche relationnelle et tactile douce visant à
+              réorganiser l’équilibre psychocorporel d’une personne en situation de
+              vulnérabilité, afin de restaurer bien-être, calme et qualité de vie.
+            </p>
+          </li>
+        </ul>
+
+        <h3>Formations continues</h3>
+        <ul>
+          <li>
+            Harpe et chant lyrique au Conservatoire populaire de Genève (Attestation de
+            formation artistique acquise)
+          </li>
+          <li>Vibroacoustic Harp Therapy (en formation)</li>
+        </ul>
+
+        <h3>Développement personnel</h3>
+        <ul>
+          <li>Reiki niveau 1 (2024) et 2 (2026)</li>
+          <li>PNL – Programmation neuro-linguistique (novembre 2026)</li>
+        </ul>
       </section>
     </div>
   )
