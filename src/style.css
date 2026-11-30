@@ -151,8 +151,8 @@ main p {
 
 .accueil-rond {
   width: 100%;
-  max-width: 390px;
-  aspect-ratio: 8 / 7;
+  max-width: 330px;
+  aspect-ratio: 1; /* carré, donc parfaitement rond avec border-radius 50% */
   border-radius: 50%;
   object-fit: cover;
   object-position: 45% 50%;
@@ -853,7 +853,7 @@ footer {
     padding: 2rem 1rem;
   }
   .accueil-titre { order: -1; align-self: center; }
-  .accueil-rond { max-width: 300px; }
+  .accueil-rond { max-width: 260px; }
   /* Sur téléphone, on n'affiche pas la photo de la harpe aux voiles. */
   .accueil-portrait { display: none; }
 
