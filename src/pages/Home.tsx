@@ -13,7 +13,7 @@ export default function Home() {
         <h1 className="accueil-titre">
           Waterpearl
           <br />
-          Harpe
+          Harp
         </h1>
         <img
           className="accueil-portrait"
