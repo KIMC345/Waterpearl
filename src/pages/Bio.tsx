@@ -77,8 +77,8 @@ export default function Bio() {
         </p>
         <p>
           C’est alors que j’ai découvert la harpe thérapie, une voie qui permet d’ouvrir un
-          dialogue au-delà des mots, offrant un moyen unique d’exprimer et de comprendre les
-          émotions autrement. L’expérience fut si riche que le désir de partager cette pratique
+          dialogue au-delà des mots, offrant un moyen unique d’explorer et exprimer les
+          émotions. L’expérience fut si riche que le désir de partager cette pratique
           s’est imposé à moi. Aujourd’hui, je souhaite mettre cette pratique au service de ceux
           qui, comme moi, ressentent le besoin de se connecter différemment, à travers la
           vibration profonde qu’apportent la musique et le son.
