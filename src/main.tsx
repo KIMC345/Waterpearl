@@ -7,6 +7,7 @@ import '@fontsource/cormorant/400.css'
 import '@fontsource/cormorant/400-italic.css'
 import '@fontsource/cormorant/500.css'
 import '@fontsource/cormorant/600.css'
+import '@fontsource/cormorant/700-italic.css'
 import './style.css'
 
 createRoot(document.getElementById('root')!).render(

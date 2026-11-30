@@ -69,6 +69,7 @@ main p {
   gap: 0.75rem;
   font-family: var(--police-texte);
   font-style: italic;
+  font-weight: 700;
   font-size: 1.15rem;
   color: var(--texte);
   text-decoration: none;
@@ -79,6 +80,8 @@ main p {
   width: 3.6rem;
   height: 3.6rem;
   flex-shrink: 0;
+  /* Logo un peu plus foncé que l'image d'origine (1 = couleur d'origine) */
+  filter: brightness(0.75);
 }
 
 /* Cadre du menu : les flèches de défilement n'apparaissent que sur téléphone. */
