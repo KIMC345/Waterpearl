@@ -30,7 +30,7 @@ export default function Contact() {
           <li>Musée d’Ariana (Arts pour tous)</li>
           <li>Maison de Tara (à venir)</li>
           <li>CHUV (à venir)</li>
-          <li>Ecole Steiner ou Montesori (à venir)</li>
+          <li>Ecole Steiner ou Montessori (à venir)</li>
         </ul>
       </div>
     </div>
