@@ -12,6 +12,7 @@ export const ROUTES = [
   // Pour la remettre : décommenter cette ligne et les deux lignes dans App.tsx.
   // { path: '/audio-videos', title: 'Audio et vidéos' },
   { path: '/bio', title: 'Bio' },
+  { path: '/contact', title: 'Contact' },
 ] as const
 
 export type RoutePath = (typeof ROUTES)[number]['path']

@@ -9,6 +9,7 @@ import Projets from './pages/Projets.tsx'
 import HarpSheets from './pages/HarpSheets.tsx'
 // import AudioVideos from './pages/AudioVideos.tsx' // page retirée pour l'instant
 import Bio from './pages/Bio.tsx'
+import Contact from './pages/Contact.tsx'
 
 // Un composant par page de routes.ts. TypeScript signale une erreur
 // si une page de la liste n'a pas de composant ici.
@@ -20,6 +21,7 @@ const PAGES: Record<RoutePath, ComponentType> = {
   '/harp-sheets': HarpSheets,
   // '/audio-videos': AudioVideos,
   '/bio': Bio,
+  '/contact': Contact,
 }
 
 export default function App() {

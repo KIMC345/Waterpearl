@@ -1,7 +1,6 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { img } from '../image.ts'
-
-// Fond : la photo des voiles, éclaircie par un voile blanc pour que le texte reste lisible.
-const FOND = `linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url(${img('harpe-voiles-fond.jpg')})`
 
 // Les 6 domaines d'application, affichés en 2 rangées de 3 dans cet ordre.
 // "titre" : une entrée par ligne du titre.
@@ -70,27 +69,52 @@ const DOMAINES: Domaine[] = [
   },
 ]
 
+// Une carte : titre, photo, texte, puis « En savoir plus ».
+// La phrase de conclusion est au dos de la photo : un clic sur la photo
+// ou sur « En savoir plus » la retourne.
+function Carte({ d }: { d: Domaine }) {
+  const [retournee, setRetournee] = useState(false)
+  const retourner = () => setRetournee(!retournee)
+  return (
+    <article className="domaine">
+      <h2 className="domaine-titre">
+        {d.titre.map((ligne, i) => (
+          <span key={i}>{ligne}</span>
+        ))}
+      </h2>
+      <button
+        type="button"
+        className={`carte-flip${retournee ? ' retournee' : ''}`}
+        aria-pressed={retournee}
+        aria-label={retournee ? 'Revoir la photo' : 'Retourner la photo pour lire la suite'}
+        onClick={retourner}
+      >
+        <span className="carte-flip-interieur">
+          {d.image ? (
+            <img className="carte-face domaine-image" src={img(d.image)} alt={d.alt ?? ''} />
+          ) : (
+            <span className="carte-face domaine-image image-vide" />
+          )}
+          <span className="carte-face carte-dos">
+            <span>{d.conclusion}</span>
+          </span>
+        </span>
+      </button>
+      <p className="domaine-texte">{d.texte}</p>
+      <p className="domaine-etoiles" aria-hidden="true">***</p>
+      <button type="button" className="domaine-plus" onClick={retourner}>
+        {retournee ? 'Revoir la photo' : 'En savoir plus'}
+      </button>
+    </article>
+  )
+}
+
 export default function HarpeTherapie() {
   return (
     <>
-      <section className="fond-image" style={{ backgroundImage: FOND }}>
+      <section className="prestations-intro">
         <div className="texte-page">
-          <h1 className="titre-page">Harpe thérapie</h1>
-
-          <p>
-            La harpe thérapie a vu le jour en Californie dans les années 1990 grâce à
-            l'initiative de Christina Tourin, et fait partie du domaine passionnant de la
-            musicothérapie.
-            <br />
-            En plaçant la musique de la harpe au cœur des échanges, les harpe thérapeutes
-            adaptent leur répertoire pour favoriser un dialogue musical basé sur l'écoute et
-            l'empathie. Cette approche crée un environnement propice à l'exploration des
-            ressources intérieures, permettant à chacun d'atteindre équilibre et sérénité. Bien
-            que la harpe thérapie ne soit pas encore officiellement reconnue en Europe, elle
-            trouve de plus en plus sa place dans divers environnements, tels que les hôpitaux,
-            maisons de retraite ou centres de bien-être, offrant des séances personnalisées
-            adaptées aux besoins de chacun.
-          </p>
+          <h1 className="titre-page">Prestations</h1>
 
           <p>
             Vous trouverez ci-dessous les différents domaines d'application de la harpe thérapie
@@ -101,22 +125,12 @@ export default function HarpeTherapie() {
 
       <section className="domaines">
         {DOMAINES.map((d) => (
-          <article key={d.titre.join(' ')} className="domaine">
-            <h2 className="domaine-titre">
-              {d.titre.map((ligne, i) => (
-                <span key={i}>{ligne}</span>
-              ))}
-            </h2>
-            {d.image ? (
-              <img className="domaine-image" src={img(d.image)} alt={d.alt ?? ''} />
-            ) : (
-              <div className="domaine-image image-vide" role="img" aria-label="Image à venir" />
-            )}
-            <p className="domaine-texte">{d.texte}</p>
-            <p className="domaine-etoiles" aria-hidden="true">***</p>
-            <p className="domaine-conclusion">{d.conclusion}</p>
-          </article>
+          <Carte key={d.titre.join(' ')} d={d} />
         ))}
+      </section>
+
+      <section className="prestations-rdv">
+        <Link to="/contact" className="lien-majuscules">Prendre rendez-vous</Link>
       </section>
     </>
   )

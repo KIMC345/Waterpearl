@@ -44,7 +44,8 @@ Waterpearl/
 │       ├── Projets.tsx       -> Projets         (/projets)
 │       ├── HarpSheets.tsx    -> Harp sheets     (/harp-sheets)
 │       ├── AudioVideos.tsx   -> Audio et vidéos (/audio-videos)
-│       └── Bio.tsx           -> Bio             (/bio)
+│       ├── Bio.tsx           -> Bio             (/bio)
+│       └── Contact.tsx       -> Contact         (/contact)
 ├── public/                 -> copié tel quel dans le site final
 │   ├── images/             -> images du site
 │   ├── audio/              -> fichiers MP3

@@ -130,16 +130,6 @@ main p {
   background: var(--texte);
 }
 
-.panier {
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: none;
-  stroke: var(--texte-doux);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* ---------- Page d'accueil ---------- */
 .accueil {
   display: grid;
@@ -301,17 +291,17 @@ main p {
   .onglets { scroll-behavior: auto; }
 }
 
-/* ---------- Pages avec image de fond (ex. Harpe thérapie) ---------- */
-.fond-image {
-  /* Hauteur du fondu en bas de l'image ; le texte reste au-dessus. */
-  --fondu: 8rem;
-  background-size: cover;
-  background-position: center 40%;
-  padding: 3rem 2rem var(--fondu);
-  /* L'image devient transparente en bas : elle se fond dans le fond de la page. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fondu)), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fondu)), transparent);
+/* ---------- Page Prestations : titre et phrase d'intro ---------- */
+.prestations-intro { padding: 3rem 2rem 1rem; }
+
+/* Lien « Prendre rendez-vous » en bas de la page, vers Contact */
+.prestations-rdv {
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem 5rem;
 }
+
+.prestations-rdv .lien-majuscules { font-size: 1.9rem; }
 
 .texte-page {
   max-width: 1050px;
@@ -376,11 +366,24 @@ main p {
   letter-spacing: 0.1em;
 }
 
-.domaine-conclusion {
-  margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.95;
+/* « En savoir plus » : retourne la photo pour montrer la conclusion au dos */
+.domaine-plus {
+  align-self: center;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--bleu-ocean);
+  background: none;
+  cursor: pointer;
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  color: inherit;
 }
+
+.domaine-plus:hover { color: var(--bleu-ocean); }
+.domaine-plus:focus-visible { outline: 2px solid var(--bleu-lien); outline-offset: 4px; }
+
+/* Phrase au dos de la photo : un peu plus grande que le texte des cartes */
+.domaine .carte-dos { font-size: 1.25rem; }
 
 @media (max-width: 1050px) {
   .domaines { grid-template-columns: repeat(2, 1fr); }
@@ -763,7 +766,6 @@ footer {
 /* ---------- Écran moyen : onglets sur leur propre ligne, sous le logo ---------- */
 @media (max-width: 1050px) {
   .bandeau-ligne { flex-wrap: wrap; row-gap: 1.25rem; }
-  .panier { margin-left: auto; }
   .onglets-cadre { order: 3; flex-basis: 100%; }
 }
 
@@ -860,10 +862,11 @@ footer {
   .accueil-texte { padding: 2rem 1rem 0; font-size: 1.15rem; }
   .accueil-actions { gap: 4rem; margin: 2.5rem auto 3rem; padding: 2.5rem 1.25rem; }
   .lien-majuscules { font-size: 1rem; letter-spacing: 0.15em; }
+  .prestations-rdv .lien-majuscules { font-size: 1.4rem; }
   .bouton-pilule { padding: 0.9rem 2.4rem; font-size: 1.3rem; }
 
   .logo { width: 2.6rem; height: 2.6rem; }
-  .fond-image { --fondu: 5rem; padding: 3rem 1rem var(--fondu); }
+  .prestations-intro { padding: 2rem 1rem 0.5rem; }
   .texte-page { font-size: 1.1rem; line-height: 1.85; }
 }
 
@@ -918,3 +921,42 @@ footer {
   .ht-photos-rangee { gap: 0.4rem; }
   .ht-texte p { text-align: left; }
 }
+
+/* ---------- Page Contact ---------- */
+.contact { font-family: var(--police-lecture); }
+
+.contact-texte {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.contact-liste {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-liste li { margin-bottom: 1.4rem; }
+
+.contact-etiquette {
+  display: block;
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+}
+
+.contact h2.contact-etiquette {
+  margin: 2.5rem 0 1rem;
+  font-weight: 500;
+}
+
+.contact-lieux {
+  display: inline-block;
+  margin: 0;
+  padding-left: 1.2rem;
+  text-align: left;
+}
+
+.contact-lieux li { margin-bottom: 0.6rem; }
