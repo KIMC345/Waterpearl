@@ -44,7 +44,7 @@ export default function Home() {
       </section>
 
       <section className="accueil-actions">
-        <Link to="/harpe-therapie" className="lien-majuscules">Découvrir la harpe thérapie</Link>
+        <Link to="/prestations" className="lien-majuscules">Découvrir la harpe thérapie</Link>
         <Link to="/harp-sheets" className="lien-majuscules">Vers les partitions</Link>
       </section>
     </>

@@ -39,7 +39,8 @@ Waterpearl/
 │   │   └── Footer.tsx      -> pied de page
 │   └── pages/
 │       ├── Home.tsx          -> Accueil         (/)
-│       ├── HarpeTherapie.tsx -> Harpe thérapie  (/harpe-therapie)
+│       ├── LaHarpeTherapie.tsx -> Harpe thérapie (/harpe-therapie)
+│       ├── HarpeTherapie.tsx -> Prestations     (/prestations)
 │       ├── Projets.tsx       -> Projets         (/projets)
 │       ├── HarpSheets.tsx    -> Harp sheets     (/harp-sheets)
 │       ├── AudioVideos.tsx   -> Audio et vidéos (/audio-videos)
