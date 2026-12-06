@@ -23,11 +23,10 @@ export default function Home() {
       </section>
 
       <section className="accueil-texte">
-        <p>Bienvenue sur mon site dédié à la Harpe Thérapie.</p>
+        <p>Bienvenue sur mon site dédié à la harpe.</p>
         <p>
-          Vous y découvrirez les différentes applications de cette pratique encore peu connue
-          en Europe, ainsi que les nombreux bienfaits qu’elle peut offrir, tant sur le plan
-          émotionnel que physique.
+          Vous y découvrirez les différentes applications de la harpe thérapie, ainsi que les
+          nombreux bienfaits qu’elle peut offrir, tant sur le plan émotionnel que physique.
         </p>
         <p>
           Découvrez ma sélection de partitions de harpe, incluant des compositions spécialement
