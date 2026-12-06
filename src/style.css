@@ -651,7 +651,6 @@ main p {
   line-height: 1.6;
 }
 
-.projets-intro p { text-align: center; }
 
 .projet-date { text-align: center; }
 
@@ -721,8 +720,13 @@ main p {
   text-align: center;
 }
 
-/* Si le texte est plus long que la photo, il commence en haut et défile */
-.carte-dos > span { margin: auto 0; }
+/* Si le texte est plus long que la photo, il commence en haut et défile.
+   Le texte lui-même est justifié, comme les autres paragraphes. */
+.carte-dos > span {
+  margin: auto 0;
+  text-align: justify;
+  hyphens: auto;
+}
 
 .carte-flip:focus-visible { outline: 2px solid var(--bleu-lien); outline-offset: 4px; }
 
@@ -921,7 +925,6 @@ footer {
 
 @media (max-width: 700px) {
   .ht-photos-rangee { gap: 0.4rem; }
-  .ht-texte p { text-align: left; }
 }
 
 /* ---------- Page Contact ---------- */
@@ -934,6 +937,9 @@ footer {
   line-height: 1.5;
   text-align: center;
 }
+
+/* Le paragraphe d'introduction est justifié ; la liste reste centrée. */
+.contact-texte > p { text-align: justify; }
 
 .contact-liste {
   margin: 2rem 0 0;
