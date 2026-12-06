@@ -115,11 +115,6 @@ export default function HarpeTherapie() {
       <section className="prestations-intro">
         <div className="texte-page">
           <h1 className="titre-page">Prestations</h1>
-
-          <p>
-            Vous trouverez ci-dessous les différents domaines d'application de la harpe thérapie
-            et leurs bienfaits.
-          </p>
         </div>
       </section>
 

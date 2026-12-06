@@ -856,7 +856,7 @@ footer {
     padding: 2rem 1rem;
   }
   .accueil-titre { order: -1; align-self: center; }
-  .accueil-rond { max-width: 260px; }
+  .accueil-rond { max-width: 210px; }
   /* Sur téléphone, on n'affiche pas la photo de la harpe aux voiles. */
   .accueil-portrait { display: none; }
 
