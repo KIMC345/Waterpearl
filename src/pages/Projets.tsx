@@ -78,6 +78,7 @@ export default function Projets() {
           rencontres qui ont abouti à de magnifiques collaborations que j'ai la joie de partager
           avec vous.
         </p>
+        <p className="domaine-etoiles" aria-hidden="true">***</p>
       </section>
 
       <section className="projet">
