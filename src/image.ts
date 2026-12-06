@@ -9,6 +9,11 @@ export function audio(name: string) {
   return `${import.meta.env.BASE_URL}audio/${name}`
 }
 
+// Adresse d'une partition (PDF) de public/partitions/. Exemple : partition('heaven.pdf')
+export function partition(name: string) {
+  return `${import.meta.env.BASE_URL}partitions/${name}`
+}
+
 // Adresse d'une vidéo de public/video/. Exemple : video('extrait.mp4')
 export function video(name: string) {
   return `${import.meta.env.BASE_URL}video/${name}`
