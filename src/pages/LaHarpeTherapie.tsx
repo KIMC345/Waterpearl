@@ -1,40 +1,19 @@
 import { img } from '../image.ts'
 
 // Page « Harpe thérapie » : présentation de la pratique.
-// Photos : une grande en haut, trois plus petites en dessous.
-// "image" : fichier dans public/images/ ; "alt" : description de la photo.
-const PHOTO_PRINCIPALE = {
-  image: 'ht-atelier-harpe.jpg',
-  alt: "Kimberlyne se penche vers une femme âgée et l'aide à poser les mains sur une harpe couchée sur ses genoux",
-}
-
-const PHOTOS = [
-  {
-    image: 'ht-bebe.png',
-    alt: 'Kimberlyne près d’une harpe, souriant à un bébé qui tend la main vers les cordes',
-  },
-  {
-    image: 'ht-duo-harpes.jpg',
-    alt: 'Dans un salon, une personne joue d’une petite harpe blanche face à Kimberlyne à sa harpe',
-  },
-  {
-    image: 'ht-chambre.jpg',
-    alt: 'Kimberlyne joue de la harpe au chevet d’une dame âgée allongée dans son lit',
-  },
-]
+// En haut : le titre, puis une photo décorative dans un cercle.
+// Pour changer la photo : mettre un autre fichier de public/images/ ici.
+const PHOTO_DECO = 'harpe-voiles-fond.jpg'
 
 export default function LaHarpeTherapie() {
   return (
     <div className="page harpe-therapie-intro">
       <h1 className="titre-page">La harpe au service du soin et du bien-être</h1>
 
-      <div className="ht-photos">
-        <img className="ht-photo-principale" src={img(PHOTO_PRINCIPALE.image)} alt={PHOTO_PRINCIPALE.alt} />
-        <div className="ht-photos-rangee">
-          {PHOTOS.map((photo) => (
-            <img key={photo.image} src={img(photo.image)} alt={photo.alt} />
-          ))}
-        </div>
+      {/* Photo décorative (petite harpe blanche dans des voiles colorés) :
+          alt vide, les lecteurs d'écran la passent. */}
+      <div className="ht-ovale">
+        <img src={img(PHOTO_DECO)} alt="" />
       </div>
 
       <div className="ht-texte">

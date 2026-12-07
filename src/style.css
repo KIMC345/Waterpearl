@@ -324,7 +324,7 @@ main p {
   gap: 3rem 4%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 4rem 3% 5rem;
+  padding: 2rem 3% 5rem;
 }
 
 .domaine {
@@ -391,7 +391,7 @@ main p {
 }
 
 @media (max-width: 700px) {
-  .domaines { grid-template-columns: 1fr; padding: 2.5rem 1rem 3rem; gap: 2rem; }
+  .domaines { grid-template-columns: 1fr; padding: 1.25rem 1rem 3rem; gap: 2rem; }
   .domaine-titre { min-height: 0; font-size: 1.35rem; }
 }
 
@@ -778,7 +778,7 @@ footer {
 @media (max-width: 800px) {
   .bandeau { padding: 1rem 1rem 2rem; }
   /* Menu : trois onglets visibles à la fois (Accueil, Harpe thérapie,
-     Projets) ; on fait glisser du doigt, ou on touche la flèche, pour voir
+     Prestations) ; on fait glisser du doigt, ou on touche la flèche, pour voir
      les suivants. Le défilement s'arrête toujours sur un groupe de trois. */
   .onglets {
     justify-content: flex-start;
@@ -794,25 +794,27 @@ footer {
   .onglets a {
     flex: 0 0 calc(100% / 3);
     scroll-snap-align: start;
-    padding: 0.35rem 0.25rem 0;
+    padding: 0.35rem 0.1rem 0;
     text-align: center;
     white-space: normal;
-    font-size: 1.1rem;
+    /* Taille qui suit la largeur de l'écran, pour que « Prestations »
+       (un seul mot, qui ne peut pas passer à la ligne) tienne en entier. */
+    font-size: clamp(0.85rem, 3.8vw, 1.1rem);
     line-height: 1.3;
   }
 
   /* Fondu sur le bord où il reste des onglets cachés */
   .cache-droite .onglets {
-    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
-    mask-image: linear-gradient(to right, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 97%, transparent);
+    mask-image: linear-gradient(to right, #000 97%, transparent);
   }
   .cache-gauche .onglets {
-    -webkit-mask-image: linear-gradient(to left, #000 90%, transparent);
-    mask-image: linear-gradient(to left, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 97%, transparent);
+    mask-image: linear-gradient(to left, #000 97%, transparent);
   }
   .cache-gauche.cache-droite .onglets {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
   }
 
   /* Petites flèches rondes de chaque côté du menu */
@@ -879,34 +881,22 @@ footer {
 /* ---------- Page Harpe thérapie (présentation) ---------- */
 .harpe-therapie-intro { font-family: var(--police-lecture); }
 
-.ht-photos {
-  max-width: 760px;
-  margin: 0 auto 2.5rem;
+/* Photo décorative dans un cercle, sous le titre. Le cadrage (object-position)
+   centre la harpe pour qu'elle soit visible en entier. */
+.ht-ovale {
+  width: min(360px, 78vw);
+  aspect-ratio: 1;
+  margin: 1rem auto 3rem;
 }
 
-.ht-photo-principale {
+.ht-ovale img {
   display: block;
   width: 100%;
-  max-width: 480px;
-  margin: 0 auto 0.6rem;
-  border-radius: 4px;
-  box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
-}
-
-/* Trois photos côte à côte, même hauteur */
-.ht-photos-rangee {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-}
-
-.ht-photos-rangee img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
+  object-position: center 90%;
+  border-radius: 50%;
+  box-shadow: 0 14px 34px rgba(var(--ombre), 0.22);
 }
 
 .ht-texte {
@@ -924,7 +914,7 @@ footer {
 .ht-texte .ht-lien { text-align: left; }
 
 @media (max-width: 700px) {
-  .ht-photos-rangee { gap: 0.4rem; }
+  .ht-ovale { margin-bottom: 2.25rem; }
 }
 
 /* ---------- Page Contact ---------- */
