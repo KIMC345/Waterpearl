@@ -2,7 +2,8 @@ import { img, partition } from '../image.ts'
 
 // Page « Partitions » : une carte par partition.
 // Pour en ajouter une : mettre le PDF dans public/partitions/ et l'image de
-// couverture dans public/images/, puis ajouter une entrée ci-dessous.
+// couverture (la première page du PDF, titre compris) dans public/images/,
+// puis ajouter une entrée ci-dessous.
 // "description" est facultative : laissez-la vide ('') pour ne rien afficher.
 type Partition = {
   titre: string
@@ -22,6 +23,38 @@ const PARTITIONS: Partition[] = [
     couverture: 'partition-heaven.jpg',
     description: '[Description de la partition à écrire]',
   },
+  {
+    titre: 'Healing Souls',
+    compositrice: 'Ngoc-Thuy Tu Cousinard',
+    instrument: 'Harpe',
+    pdf: 'healing-souls.pdf',
+    couverture: 'partition-healing-souls.jpg',
+    description: '[Description de la partition à écrire]',
+  },
+  {
+    titre: 'Trust in My Love',
+    compositrice: 'Ngoc-Thuy Tu Cousinard',
+    instrument: 'Soprano et harpe',
+    pdf: 'trust-in-my-love.pdf',
+    couverture: 'partition-trust-in-my-love.jpg',
+    description: '[Description de la partition à écrire]',
+  },
+  {
+    titre: 'Un Corazón Valiente',
+    compositrice: 'Ngoc-Thuy Tu Cousinard',
+    instrument: 'Harpe',
+    pdf: 'un-corazon-valiente.pdf',
+    couverture: 'partition-un-corazon-valiente.jpg',
+    description: '[Description de la partition à écrire]',
+  },
+  {
+    titre: 'Voyage intérieur',
+    compositrice: 'Ngoc-Thuy Tu Cousinard',
+    instrument: 'Harpe',
+    pdf: 'voyage-interieur.pdf',
+    couverture: 'partition-voyage-interieur.jpg',
+    description: '[Description de la partition à écrire]',
+  },
 ]
 
 export default function HarpSheets() {
@@ -31,7 +64,7 @@ export default function HarpSheets() {
 
       {PARTITIONS.map((p) => (
         <article key={p.pdf} className="partition">
-          {/* La couverture ouvre aussi le PDF */}
+          {/* La couverture (avec son titre) ouvre aussi le PDF */}
           <a
             className="partition-couverture"
             href={partition(p.pdf)}
@@ -40,7 +73,6 @@ export default function HarpSheets() {
             aria-label={`Ouvrir la partition ${p.titre}`}
           >
             <img src={img(p.couverture)} alt="" />
-            <span className="partition-couverture-titre">{p.titre}</span>
           </a>
 
           <div className="partition-infos">

@@ -884,7 +884,7 @@ footer {
 /* Photo décorative dans un cercle, sous le titre. Le cadrage (object-position)
    centre la harpe pour qu'elle soit visible en entier. */
 .ht-ovale {
-  width: min(360px, 78vw);
+  width: min(330px, 78vw); /* même taille que la photo ronde de l'accueil */
   aspect-ratio: 1;
   margin: 1rem auto 3rem;
 }
@@ -912,6 +912,11 @@ footer {
 }
 
 .ht-texte .ht-lien { text-align: left; }
+
+/* Sur téléphone : même taille que la photo ronde de l'accueil */
+@media (max-width: 800px) {
+  .ht-ovale { width: 210px; }
+}
 
 @media (max-width: 700px) {
   .ht-ovale { margin-bottom: 2.25rem; }
@@ -995,19 +1000,6 @@ footer {
   object-fit: cover;
   display: block;
 }
-.partition-couverture-titre {
-  position: absolute;
-  top: 36%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-family: var(--police-titre);
-  font-style: italic;
-  font-weight: 700;
-  font-size: 2.6rem;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
 
 .partition-titre {
   margin: 0 0 0.3rem;
@@ -1065,7 +1057,6 @@ footer {
     text-align: center;
   }
   .partition-couverture { width: min(240px, 80%); margin: 0 auto; }
-  .partition-couverture-titre { font-size: 2.1rem; }
   .partition p { text-align: center; }
   .partition-boutons { justify-content: center; }
 }
