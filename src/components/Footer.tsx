@@ -3,8 +3,6 @@ export default function Footer() {
     <footer>
       <p>
         © {new Date().getFullYear()} — Waterpearl
-        <span className="footer-separateur">·</span>
-        Photos : Djemy Photographie
       </p>
     </footer>
   )

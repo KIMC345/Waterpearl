@@ -766,7 +766,6 @@ footer {
   color: var(--texte-doux);
 }
 
-.footer-separateur { margin: 0 0.6rem; }
 
 /* ---------- Écran moyen : onglets sur leur propre ligne, sous le logo ---------- */
 @media (max-width: 1050px) {
