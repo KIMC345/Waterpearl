@@ -24,13 +24,10 @@ export default function Contact() {
           <li>EMS Fort-Barreau – 2024-2025</li>
           <li>EMS des Tilleuls – 2024 à aujourd’hui</li>
           <li>
-            Yoga Samadhi (Espace Renaissance) / Yoga Flamme (Genève) / Espace Moonflow – 2023 à
+            Yoga Samadhi (Espace Renaissance) / Yoga Flamme (Genève) – 2023 à
             aujourd’hui
           </li>
           <li>Musée d’Ariana (Arts pour tous)</li>
-          <li>Maison de Tara (à venir)</li>
-          <li>CHUV (à venir)</li>
-          <li>Ecole Steiner ou Montessori (à venir)</li>
         </ul>
       </div>
     </div>
