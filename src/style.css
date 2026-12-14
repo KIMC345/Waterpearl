@@ -396,6 +396,9 @@ main p {
 }
 
 /* ---------- Page Bio ---------- */
+.bio-formation a { color: var(--bleu-lien); text-underline-offset: 0.2em; }
+.bio-formation a:hover { color: var(--texte); }
+
 .bio {
   font-family: var(--police-lecture);
   padding: 3rem 0 4rem;

@@ -52,8 +52,11 @@ export default function Bio() {
         <h2>Diplômes</h2>
         <ul>
           <li>
-            Diplômée en harpe thérapie (2024) et certifiée par le National Standards Board for
-            Therapeutic Musicians – IHTP Practitioners – World
+            Diplômée en harpe thérapie (2024) et certifiée par le{' '}
+            <a href="https://www.nsbtm.org/" target="_blank" rel="noopener">
+              National Standards Board for Therapeutic Musicians
+            </a>{' '}
+            – IHTP Practitioners – World
           </li>
           <li>
             Attestation en soin restructurant (2025)
