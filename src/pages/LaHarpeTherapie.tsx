@@ -19,13 +19,13 @@ export default function LaHarpeTherapie() {
       <div className="ht-texte">
         <p>
           La harpe thérapie est une approche de musique thérapeutique qui utilise la harpe,
-          notamment pour réduire le stress et l’anxiété ressentis, favoriser la relaxation,
+          notamment pour favoriser la relaxation, réduire le stress et l’anxiété ressentis,
           soutenir l’expression émotionnelle ou encore améliorer le vécu d’une situation de soin
           ou d’accompagnement.
         </p>
         <p>
           Le/la praticien(ne) développe une écoute et un sens de l’observation fine de la
-          personne et de son environnement afin d’adapter son jeu de harpe (choix des notes, du
+          personne et de son environnement et va adapter son jeu de harpe (choix des notes, du
           rythme, du répertoire ou de l’improvisation modale) afin de favoriser un dialogue
           musical sur le moment. La harpe ainsi mise au cœur des échanges devient cet
           intermédiaire qui tisse par sa présence et sa musique des liens entre le praticien et
@@ -34,11 +34,11 @@ export default function LaHarpeTherapie() {
         </p>
         <p>
           La harpe-thérapie contemporaine s’inscrit dans la continuité d’usages ancestraux de la
-          musique à des fins de réconfort et de soin. Elle puise ses racines dans divers
+          musique à des fins de réconfort et de soin. Elle puise ses racines dans diverses
           civilisations anciennes. La pratique sous sa nouvelle forme a vu le jour dans les
           années 1990 en Californie sous l’impulsion de Christina Tourin, harpiste,
           musicothérapeute et fondatrice de l’International Harp Therapy Program et continue à se
-          faire connaître sur plusieurs continents et dans nombreux pays tel que la Suisse.
+          faire connaître sur plusieurs continents et dans de nombreux pays tels que la Suisse.
         </p>
         <p>
           Une application plus spécialisée est la VibroAcoustic Harp Therapy, où les vibrations
