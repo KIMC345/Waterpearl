@@ -116,6 +116,9 @@ automatiquement `routes.ts` : pas besoin de les modifier.
   dans `public/video/` (champ `fichier`) : GitHub refuse les fichiers de plus
   de 100 Mo et le site est limité à environ 1 Go.
 - Un champ vide affiche un emplacement « à venir ».
+- **Page Prestations** : chaque carte a un album. Pour y ajouter une photo ou
+  une vidéo, ajouter une ligne dans `medias` de la prestation, dans
+  `src/pages/HarpeTherapie.tsx` (exemples en haut du fichier).
 
 ## 8. Couleurs et style
 

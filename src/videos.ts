@@ -12,6 +12,12 @@ export type Video = {
   fichier: string
 }
 
+// Identifiant d'une vidéo YouTube à partir de son lien
+// (youtu.be/…, youtube.com/watch?v=…, /embed/…, /shorts/…).
+export function idYoutube(lien: string) {
+  return lien.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)?.[1]
+}
+
 export const VIDEOS: Video[] = [
   { titre: '', youtube: '', fichier: '' },
   { titre: '', youtube: '', fichier: '' },

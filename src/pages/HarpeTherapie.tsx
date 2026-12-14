@@ -1,110 +1,227 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { img } from '../image.ts'
+import Album, { type Media } from '../components/Album.tsx'
 
-// Les 6 domaines d'application, affichés en 2 rangées de 3 dans cet ordre.
-// "titre" : une entrée par ligne du titre.
-// "image" : fichier dans public/images/ ; "alt" : description de la photo.
-type Domaine = {
-  titre: string[]
-  texte: string
-  conclusion: string
-  image?: string
-  alt?: string
+// Les 6 prestations, affichées en 2 rangées de 3 dans cet ordre.
+// "details" : paragraphes sous la photo (étiquette en gras + texte).
+// "medias"  : photos et vidéos de l'album, dans l'ordre d'affichage.
+//
+// Pour ajouter une photo ou une vidéo, ajouter une ligne dans "medias" :
+//   { image: 'ma-photo.jpg', alt: 'Description de la photo' },    (public/images/)
+//   { youtube: 'https://youtu.be/xxxxxxxxxxx', titre: 'Titre de la vidéo' },
+//   { fichier: 'ma-video.mp4', titre: 'Titre de la vidéo' },      (public/video/, moins de ~20 Mo)
+// Pour une vidéo, on peut ajouter affiche: 'ma-photo.jpg' : l'image montrée
+// avant la lecture.
+type Prestation = {
+  titre: string
+  details: { etiquette: string; texte: string }[]
+  medias: Media[]
 }
 
-const DOMAINES: Domaine[] = [
+const PRESTATIONS: Prestation[] = [
   {
-    titre: ['Dans les crèches ou les écoles', 'au service de la créativité'],
-    image: 'creche.jpg',
-    alt: "Harpiste jouant de la harpe à côté de bébés dans une crèche",
-    texte:
-      "La harpe est un instrument idéal grâce à sa forme unique et à la richesse de ses sonorités. Elle offre une multitude de possibilités sonores qui permettent d'explorer le jeu tout en faisant ses premières expériences musicales. La harpe reste accessible et encourage l'apprentissage créatif.",
-    conclusion:
-      "Découvrir la musique de manière créative et expressive tout en honorant la personnalité unique de chaque enfant.",
+    titre: '1. Encourager l’apprentissage créatif',
+    medias: [
+      {
+        image: 'ht-atelier-harpe.jpg',
+        alt: 'Harpiste guidant une personne qui touche les cordes d’une petite harpe posée à plat',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Objectif',
+        texte:
+          'Stimuler la créativité, la confiance en soi et l’expression personnelle par le jeu intuitif, sans aucun prérequis musical.',
+      },
+      {
+        etiquette: 'Prestation',
+        texte:
+          'Séance d’exploration sonore active où la personne touche les cordes, improvise et découvre ses propres ressources créatives à travers la musique.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Enfants, adultes, personnes en situation de handicap ou en rééducation.',
+      },
+      {
+        etiquette: 'Lieux',
+        texte:
+          'En cabinet, à domicile ou en institution spécialisée.',
+      },
+    ],
   },
   {
-    titre: ['Dans les centres de bien-être', 'ou en Entreprise'],
-    image: 'yoga.jpg',
-    alt: "Salle de yoga avec tapis et coussins, une harpe et un handpan installés au fond",
-    texte:
-      "La harpe thérapie est un magnifique complément aux séances de yoga yin, restauratif ou yoga nidra, apportant détente et harmonie. Son intégration en entreprise constitue un atout précieux pour la gestion du stress, favorisant ainsi un environnement de travail plus serein.",
-    conclusion: 'Offrez à votre esprit et à votre corps cette expérience apaisante et revitalisante.',
+    titre: '2. Se ressourcer et relâcher la pression',
+    medias: [
+      {
+        image: 'yoga.jpg',
+        alt: 'Salle de yoga avec tapis et coussins, une harpe et un handpan installés au fond',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Objectif',
+        texte:
+          'Apaiser le système nerveux, diminuer le stress, améliorer le sommeil et retrouver un équilibre intérieur.',
+      },
+      {
+        etiquette: 'Prestation',
+        texte:
+          'Bain sonore thérapeutique individuel. Les vibrations douces de la harpe enveloppent le corps et favorisent un lâcher-prise profond.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Particuliers surmenés, anxieux ou en quête de bien-être.',
+      },
+      {
+        etiquette: 'Lieux',
+        texte:
+          'En cabinet ou à domicile.',
+      },
+    ],
   },
   {
-    titre: ['En EMS, ou en EHPAD'],
-    image: 'ehpad2.jpg',
-    alt: "Harpiste jouant pour une résidente en fauteuil roulant, qui touche les cordes d'une petite harpe, dans sa chambre",
-    texte:
-      "La thérapie par la harpe en maison de retraite offre des séances individuelles dans les chambres ou des sessions de groupe, créant un lien précieux au-delà des soins. Les séances peuvent aider à aborder avec bienveillance la perte d'indépendance, de mobilité, ainsi que les changements liés aux différents sens.",
-    conclusion:
-      "Les expériences et la sagesse des personnes âgées constituent un trésor inestimable, qu'il est essentiel de chérir et de célébrer.",
+    titre: '3. Garder et nourrir le lien affectif',
+    medias: [
+      {
+        image: 'creche.jpg',
+        alt: 'Harpiste jouant de la harpe à côté de bébés',
+      },
+      {
+        image: 'ehpad2.jpg',
+        alt: 'Harpiste jouant pour une résidente en fauteuil roulant, qui touche les cordes d’une petite harpe, dans sa chambre',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Objectif',
+        texte:
+          'Créer une bulle de complicité et de communication non verbale lors des étapes importantes de la vie.',
+      },
+      {
+        etiquette: 'Prestation',
+        texte:
+          'Séance partagée autour de la harpe (chant, écoute, jeu à quatre mains) pour renforcer l’attachement, apaiser les émotions et vivre un moment privilégié ensemble.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Futures mamans, parents-bébés, couples ou familles accompagnant un proche âgé.',
+      },
+      {
+        etiquette: 'Lieux',
+        texte:
+          'À domicile, en cabinet ou en EMS.',
+      },
+    ],
   },
   {
-    titre: ['Pour des projets interactifs', 'avec la harpe'],
-    image: 'harpe-therapie-groupe.jpg',
-    alt: "Séance de groupe en maison de retraite : résidents en cercle avec des clochettes autour d'une harpiste",
-    texte:
-      "La harpe thérapie permet d'organiser des sessions personnalisées, adaptées aux besoins spécifiques de chaque groupe. Elle favorise ainsi les échanges, et crée un espace propice à l'expression et à l'écoute. La harpe devient ainsi un vecteur d'harmonie, favorisant l'enrichissement mutuel au travers d'expériences collectives partagées.",
-    conclusion:
-      "La diversité de l'être humain, dans toutes ses différences, est une richesse précieuse à reconnaître, à respecter et à cultiver.",
+    titre: '4. Favoriser les échanges (Projets collectifs)',
+    medias: [
+      {
+        image: 'harpe-therapie-groupe.jpg',
+        alt: 'Séance de groupe en maison de retraite : résidents en cercle avec des clochettes autour d’une harpiste',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Objectif',
+        texte:
+          'Stimuler la cohésion, l’écoute mutuelle et la dynamique de groupe par une expérience musicale partagée.',
+      },
+      {
+        etiquette: 'Prestation',
+        texte:
+          'Ateliers collectifs sur mesure alliant relaxation sonore en groupe et création musicale collaborative pour fédérer les participants.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Entreprises, associations, écoles, crèches ou groupes de résidents.',
+      },
+      {
+        etiquette: 'Lieux',
+        texte:
+          'Sur site (institutions, locaux associatifs, entreprises).',
+      },
+    ],
   },
   {
-    titre: ['Dans les services hospitaliers'],
-    image: 'hopital.jpg',
-    alt: "Harpiste jouant dans une chambre de néonatologie pendant qu'une soignante s'occupe d'un bébé en couveuse",
-    texte:
-      "Les harpe thérapeutes peuvent intervenir dans différents services hospitaliers, tels que la néonatologie, l'oncologie afin de créer un cadre apaisant qui diminue le stress et l'anxiété des patients. À travers leur musique, ils souhaitent contribuer à une expérience de soin plus positive. L'entourage ainsi que le personnel hospitalier profite généralement également du son apaisant de l'instrument.",
-    conclusion:
-      'Accompagner et apaiser par le son en créant un cocon sonore pour un environnement plus tranquillisant et rassurant.',
+    titre: '5. Créer un espace tranquillisant en milieu de soins',
+    medias: [
+      {
+        image: 'hopital.jpg',
+        alt: 'Harpiste jouant dans une chambre de néonatologie pendant qu’une soignante s’occupe d’un bébé en couveuse',
+      },
+      {
+        image: 'palliatif.jpg',
+        alt: 'Mains posées les unes sur les autres, tenant une fleur rose',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Objectif',
+        texte:
+          'Apaiser l’anxiété, accompagner la douleur et humaniser l’environnement médicalisé.',
+      },
+      {
+        etiquette: 'Prestation',
+        texte:
+          'Interventions au chevet du patient ou dans les espaces communs, en coordination avec les équipes soignantes, pour instaurer une atmosphère sereine et réconfortante.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Patients, résidents, personnel soignant et proches.',
+      },
+      {
+        etiquette: 'Lieux',
+        texte:
+          'Hôpitaux, cliniques, EMS, centres de soins palliatifs.',
+      },
+    ],
   },
   {
-    titre: ['En soin palliatif'],
-    image: 'palliatif.jpg',
-    alt: "Mains posées les unes sur les autres, tenant une fleur rose",
-    texte:
-      "La harpe, avec sa douceur apaisante, se révèle être un précieux intermédiaire pour accompagner les personnes en fin de vie. Elle permet de maintenir un lien et d'initier une préparation sereine à cette transition vers une nouvelle dimension. La musique devient alors un soutien réconfortant dans ces moments délicats.",
-    conclusion:
-      'Pouvoir accompagner la personne que nous chérissons vers la lumière est un cadeau inestimable.',
+    titre: '6. Apaiser le stress et retrouver le calme mental',
+    medias: [
+      {
+        image: 'harpe-voiles.jpg',
+        alt: 'Petite harpe blanche entourée de voiles colorés roses, orange et jaunes',
+      },
+    ],
+    details: [
+      {
+        etiquette: 'Séance de relaxation profonde',
+        texte:
+          'Un bain sonore sur mesure aux vibrations de la harpe pour relâcher les tensions nerveuses et ralentir le rythme cardiaque.',
+      },
+      {
+        etiquette: 'Accompagnement au lâcher-prise',
+        texte:
+          'Une séance ciblée pour calmer le mental agité et favoriser l’ancrage dans l’instant présent.',
+      },
+      {
+        etiquette: 'Public cible',
+        texte:
+          'Personnes surmenées, anxieuses ou en période de transition difficile.',
+      },
+    ],
   },
 ]
 
-// Une carte : titre, photo, texte, puis « En savoir plus ».
-// La phrase de conclusion est au dos de la photo : un clic sur la photo
-// ou sur « En savoir plus » la retourne.
-function Carte({ d }: { d: Domaine }) {
-  const [retournee, setRetournee] = useState(false)
-  const retourner = () => setRetournee(!retournee)
+// Une carte : titre, album de photos et vidéos, puis les textes.
+function Carte({ p }: { p: Prestation }) {
   return (
     <article className="domaine">
       <h2 className="domaine-titre">
-        {d.titre.map((ligne, i) => (
-          <span key={i}>{ligne}</span>
-        ))}
+        <span>{p.titre}</span>
       </h2>
-      <button
-        type="button"
-        className={`carte-flip${retournee ? ' retournee' : ''}`}
-        aria-pressed={retournee}
-        aria-label={retournee ? 'Revoir la photo' : 'Retourner la photo pour lire la suite'}
-        onClick={retourner}
-      >
-        <span className="carte-flip-interieur">
-          {d.image ? (
-            <img className="carte-face domaine-image" src={img(d.image)} alt={d.alt ?? ''} />
-          ) : (
-            <span className="carte-face domaine-image image-vide" />
-          )}
-          <span className="carte-face carte-dos">
-            <span>{d.conclusion}</span>
-          </span>
-        </span>
-      </button>
-      <p className="domaine-texte">{d.texte}</p>
-      <p className="domaine-etoiles" aria-hidden="true">***</p>
-      <button type="button" className="domaine-plus" onClick={retourner}>
-        {retournee ? 'Revoir la photo' : 'En savoir plus'}
-      </button>
+      <Album medias={p.medias} />
+      {p.details.map((d) => (
+        <p key={d.etiquette} className="domaine-texte">
+          <strong>{d.etiquette} :</strong> {d.texte}
+        </p>
+      ))}
     </article>
   )
 }
@@ -115,12 +232,26 @@ export default function HarpeTherapie() {
       <section className="prestations-intro">
         <div className="texte-page">
           <h1 className="titre-page">Prestations</h1>
+          <p>
+            Praticienne en Harpe Thérapie, j’ai à cœur de faire de cet instrument un véritable
+            vecteur pour créer le lien, favoriser l’expression et la créativité, apporter bien-être
+            et harmonie.
+          </p>
+          <p>
+            Mon accompagnement s’adresse aussi bien aux particuliers en séance individuelle qu’aux
+            groupes lors d’ateliers collectifs.
+          </p>
+          <p>
+            En parallèle, j’offre mes services pour vos cérémonies et autres moments précieux afin
+            de créer une atmosphère intime, délicate et enveloppante.
+          </p>
+          <p>Mon offre s’adapte à vos besoins et se déploie à différents niveaux :</p>
         </div>
       </section>
 
       <section className="domaines">
-        {DOMAINES.map((d) => (
-          <Carte key={d.titre.join(' ')} d={d} />
+        {PRESTATIONS.map((p) => (
+          <Carte key={p.titre} p={p} />
         ))}
       </section>
 

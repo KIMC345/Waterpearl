@@ -295,6 +295,9 @@ main p {
 /* ---------- Page Prestations : titre et phrase d'intro ---------- */
 .prestations-intro { padding: 3rem 2rem 1rem; }
 
+.prestations-intro .texte-page { max-width: 900px; line-height: 1.7; }
+.prestations-intro .texte-page p { margin: 0 0 1.2rem; }
+
 /* Lien « Prendre rendez-vous » en bas de la page, vers Contact */
 .prestations-rdv {
   display: flex;
@@ -347,44 +350,111 @@ main p {
   font-size: 1.55rem;
   line-height: 1.3;
   text-align: center;
+  text-wrap: balance;
 }
 
-.domaine-image {
-  width: 100%;
+/* Album de photos et vidéos en haut de chaque carte (components/Album.tsx) */
+.album {
+  position: relative;
   aspect-ratio: 6 / 5;
-  object-fit: cover;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(var(--ombre), 0.15);
+}
+
+.album-piste {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.album-piste::-webkit-scrollbar { display: none; }
+
+.album-element { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.album-bouton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.album-bouton:focus-visible { outline: 3px solid var(--bleu-lien); outline-offset: -3px; }
+
+.album-media { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+iframe.album-media, video.album-media { background: #000; object-fit: contain; }
+
+/* Bouton de lecture rond, au centre d'une vidéo */
+.album-lire {
+  position: absolute;
+  inset: 0;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--bleu-lien);
+}
+.album-lire svg { width: 2rem; height: 2rem; fill: currentColor; }
+
+.album-fleche {
+  position: absolute;
+  top: calc(50% - 1.25rem);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--bleu-lien);
+  cursor: pointer;
+}
+.album-fleche:hover { background: #fff; }
+.album-fleche:focus-visible { outline: 2px solid var(--bleu-lien); outline-offset: 2px; }
+.album-fleche.precedent { left: 0.6rem; }
+.album-fleche.suivant { right: 0.6rem; }
+.album-fleche svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.album-points {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.album-points span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgba(255, 255, 255, 0.5); }
+.album-points .actif { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .album-piste { scroll-behavior: auto; }
 }
 
 .domaine-texte {
   margin: 0.8rem 0 0;
   font-size: 1.15rem;
-  line-height: 1.95;
+  line-height: 1.6;
 }
 
+/* Séparateur « *** » de la page Projets */
 .domaine-etoiles {
   margin: 1.5rem 0;
   text-align: center;
   letter-spacing: 0.1em;
 }
-
-/* « En savoir plus » : retourne la photo pour montrer la conclusion au dos */
-.domaine-plus {
-  align-self: center;
-  padding: 0.2rem 0.4rem;
-  border: 0;
-  border-bottom: 1px solid var(--bleu-ocean);
-  background: none;
-  cursor: pointer;
-  font-family: var(--police-titre);
-  font-size: 1.6rem;
-  color: inherit;
-}
-
-.domaine-plus:hover { color: var(--bleu-ocean); }
-.domaine-plus:focus-visible { outline: 2px solid var(--bleu-lien); outline-offset: 4px; }
-
-/* Phrase au dos de la photo : un peu plus grande que le texte des cartes */
-.domaine .carte-dos { font-size: 1.25rem; }
 
 @media (max-width: 1050px) {
   .domaines { grid-template-columns: repeat(2, 1fr); }

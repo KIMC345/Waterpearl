@@ -1,13 +1,7 @@
 import { useRef, useState } from 'react'
 import { audio, img, video } from '../image.ts'
 import { CATEGORIES_AUDIO } from '../audios.ts'
-import { VIDEOS, type Video } from '../videos.ts'
-
-// Identifiant d'une vidéo YouTube à partir de son lien
-// (youtu.be/…, youtube.com/watch?v=…, /embed/…, /shorts/…).
-function idYoutube(lien: string) {
-  return lien.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)?.[1]
-}
+import { VIDEOS, idYoutube, type Video } from '../videos.ts'
 
 function IconeLecture({ pause }: { pause: boolean }) {
   return (
