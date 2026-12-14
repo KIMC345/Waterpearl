@@ -910,7 +910,16 @@ footer {
   text-align: justify;
 }
 
-.ht-texte .ht-lien { text-align: left; }
+/* Titre au-dessus du cadre des liens */
+.ht-liens-titre {
+  margin: 4rem 0 0;
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.ht-liens-titre + .accueil-actions { margin-top: 1.5rem; }
 
 /* Sur téléphone : même taille que la photo ronde de l'accueil */
 @media (max-width: 800px) {

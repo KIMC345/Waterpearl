@@ -46,11 +46,28 @@ export default function LaHarpeTherapie() {
           dispositif adapté. Elle est explorée pour la détente, la perception corporelle, la
           douleur et la rééducation.
         </p>
-        {/* À FAIRE : ajouter l'adresse du site (lien dans le PDF) dans href. */}
-        <p className="ht-lien">
-          <a href="#">International Harp Therapy Program - Harp Therapy International</a>
-        </p>
       </div>
+
+      {/* Liens externes : même cadre et même style que les liens de l'accueil */}
+      <h2 className="ht-liens-titre">En savoir plus</h2>
+      <section className="accueil-actions">
+        <a
+          className="lien-majuscules"
+          href="https://harptherapyinternational.com/"
+          target="_blank"
+          rel="noopener"
+        >
+          International Harp Therapy Program
+        </a>
+        <a
+          className="lien-majuscules"
+          href="https://www.bing.com/videos/riverview/relatedvideo?q=reportage+harpeth%c3%a9rapie&mid=97DA0D9515FBD978E86197DA0D9515FBD978E861"
+          target="_blank"
+          rel="noopener"
+        >
+          Reportage sur la harpe thérapie
+        </a>
+      </section>
     </div>
   )
 }
