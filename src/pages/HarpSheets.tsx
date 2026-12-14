@@ -4,6 +4,9 @@ import { img, partition } from '../image.ts'
 // Pour en ajouter une : mettre le PDF dans public/partitions/ et l'image de
 // couverture (la première page du PDF, titre compris) dans public/images/,
 // puis ajouter une entrée ci-dessous.
+// Pour remplacer un PDF existant : garder le même nom de fichier et ajouter ou
+// augmenter le numéro ici ('heaven.pdf?v=2', puis '?v=3'...). Sans cela, les
+// navigateurs peuvent continuer à montrer l'ancienne version gardée en mémoire.
 // "description" est facultative : laissez-la vide ('') pour ne rien afficher.
 type Partition = {
   titre: string
@@ -19,7 +22,7 @@ const PARTITIONS: Partition[] = [
     titre: 'Heaven',
     compositrice: 'Ngoc-Thuy Tu Cousinard',
     instrument: 'Harpe',
-    pdf: 'heaven.pdf',
+    pdf: 'heaven.pdf?v=2',
     couverture: 'partition-heaven.jpg',
     description: '[Description de la partition à écrire]',
   },
