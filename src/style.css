@@ -456,8 +456,22 @@ iframe.album-media, video.album-media { background: #000; object-fit: contain; }
   letter-spacing: 0.1em;
 }
 
+/* Dernière carte seule sur sa rangée : centrée (rangées de 3). */
+.domaine:last-child:nth-child(3n + 1) { grid-column: 2; }
+
 @media (max-width: 1050px) {
   .domaines { grid-template-columns: repeat(2, 1fr); }
+  .domaine:last-child:nth-child(3n + 1) { grid-column: auto; }
+  /* Rangées de 2 : la dernière carte seule prend toute la largeur, centrée. */
+  .domaine:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 48%;
+  }
+}
+
+@media (max-width: 700px) {
+  .domaine:last-child:nth-child(2n + 1) { width: auto; justify-self: stretch; }
 }
 
 @media (max-width: 700px) {

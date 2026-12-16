@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Album, { type Media } from '../components/Album.tsx'
 
-// Les 6 prestations, affichées en 2 rangées de 3 dans cet ordre.
+// Les 7 prestations, affichées en rangées de 3 dans cet ordre.
 // "details" : paragraphes sous la photo (étiquette en gras + texte).
 // "medias"  : photos et vidéos de l'album, dans l'ordre d'affichage.
 //
@@ -17,6 +17,15 @@ type Prestation = {
   medias: Media[]
 }
 
+// Les trois paragraphes de chaque carte, dans l'ordre affiché.
+function details(objectif: string, publicLieux: string, prestation: string) {
+  return [
+    { etiquette: 'Objectif', texte: objectif },
+    { etiquette: 'Public & lieux', texte: publicLieux },
+    { etiquette: 'Prestation', texte: prestation },
+  ]
+}
+
 const PRESTATIONS: Prestation[] = [
   {
     titre: '1. Encourager l’apprentissage créatif',
@@ -25,29 +34,20 @@ const PRESTATIONS: Prestation[] = [
         image: 'ht-atelier-harpe.jpg',
         alt: 'Harpiste guidant une personne qui touche les cordes d’une petite harpe posée à plat',
       },
-    ],
-    details: [
       {
-        etiquette: 'Objectif',
-        texte:
-          'Stimuler la créativité, la confiance en soi et l’expression personnelle par le jeu intuitif, sans aucun prérequis musical.',
+        image: 'enfant-harpe.jpg',
+        alt: 'Jeune garçon debout devant une grande harpe, une main sur la colonne, l’autre levée vers le mécanisme, avec des cœurs et un oiseau dessinés',
       },
       {
-        etiquette: 'Prestation',
-        texte:
-          'Séance d’exploration sonore active où la personne touche les cordes, improvise et découvre ses propres ressources créatives à travers la musique.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Enfants, adultes, personnes en situation de handicap ou en rééducation.',
-      },
-      {
-        etiquette: 'Lieux',
-        texte:
-          'En cabinet, à domicile ou en institution spécialisée.',
+        image: 'harpes-a-domicile.jpg',
+        alt: 'Dans un salon, une personne assise joue d’une petite harpe blanche posée sur ses genoux, face à une harpiste agenouillée derrière sa harpe',
       },
     ],
+    details: details(
+      'Stimuler la créativité, la confiance en soi et l’expression personnelle par le jeu intuitif, sans aucun prérequis musical.',
+      'Enfants, adultes, personnes en situation de handicap ou en rééducation — en institutions, écoles, crèches ou à domicile.',
+      'Séance d’exploration sonore active où la personne touche les cordes, improvise et découvre ses propres ressources créatives à travers la musique.',
+    ),
   },
   {
     titre: '2. Se ressourcer et relâcher la pression',
@@ -57,28 +57,11 @@ const PRESTATIONS: Prestation[] = [
         alt: 'Salle de yoga avec tapis et coussins, une harpe et un handpan installés au fond',
       },
     ],
-    details: [
-      {
-        etiquette: 'Objectif',
-        texte:
-          'Apaiser le système nerveux, diminuer le stress, améliorer le sommeil et retrouver un équilibre intérieur.',
-      },
-      {
-        etiquette: 'Prestation',
-        texte:
-          'Bain sonore thérapeutique individuel. Les vibrations douces de la harpe enveloppent le corps et favorisent un lâcher-prise profond.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Particuliers surmenés, anxieux ou en quête de bien-être.',
-      },
-      {
-        etiquette: 'Lieux',
-        texte:
-          'En cabinet ou à domicile.',
-      },
-    ],
+    details: details(
+      'Apaiser le système nerveux, diminuer le stress, améliorer le sommeil et retrouver un équilibre intérieur.',
+      'Particuliers en quête de bien-être — dans les centres de bien-être, en entreprise.',
+      'Un bain sonore sur mesure aux vibrations de la harpe pour relâcher les tensions nerveuses et retrouver le calme mental.',
+    ),
   },
   {
     titre: '3. Garder et nourrir le lien affectif',
@@ -92,28 +75,11 @@ const PRESTATIONS: Prestation[] = [
         alt: 'Harpiste jouant pour une résidente en fauteuil roulant, qui touche les cordes d’une petite harpe, dans sa chambre',
       },
     ],
-    details: [
-      {
-        etiquette: 'Objectif',
-        texte:
-          'Créer une bulle de complicité et de communication non verbale lors des étapes importantes de la vie.',
-      },
-      {
-        etiquette: 'Prestation',
-        texte:
-          'Séance partagée autour de la harpe (chant, écoute, jeu à quatre mains) pour renforcer l’attachement, apaiser les émotions et vivre un moment privilégié ensemble.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Futures mamans, parents-bébés, couples ou familles accompagnant un proche âgé.',
-      },
-      {
-        etiquette: 'Lieux',
-        texte:
-          'À domicile, en cabinet ou en EMS.',
-      },
-    ],
+    details: details(
+      'Créer une bulle de complicité et de communication non verbale lors des étapes importantes de la vie.',
+      'Futures mamans, parents-bébés, couples ou familles accompagnant un proche âgé — en EMS, à domicile.',
+      'Séance partagée autour de la harpe (chant, écoute, jeu à quatre mains) pour renforcer l’attachement, apaiser les émotions et vivre un moment privilégié ensemble.',
+    ),
   },
   {
     titre: '4. Favoriser les échanges (Projets collectifs)',
@@ -123,28 +89,11 @@ const PRESTATIONS: Prestation[] = [
         alt: 'Séance de groupe en maison de retraite : résidents en cercle avec des clochettes autour d’une harpiste',
       },
     ],
-    details: [
-      {
-        etiquette: 'Objectif',
-        texte:
-          'Stimuler la cohésion, l’écoute mutuelle et la dynamique de groupe par une expérience musicale partagée.',
-      },
-      {
-        etiquette: 'Prestation',
-        texte:
-          'Ateliers collectifs sur mesure alliant relaxation sonore en groupe et création musicale collaborative pour fédérer les participants.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Entreprises, associations, écoles, crèches ou groupes de résidents.',
-      },
-      {
-        etiquette: 'Lieux',
-        texte:
-          'Sur site (institutions, locaux associatifs, entreprises).',
-      },
-    ],
+    details: details(
+      'Stimuler la cohésion, l’écoute mutuelle et la dynamique de groupe par une expérience musicale partagée.',
+      'Entreprises, associations, écoles, crèches ou groupes de résidents — sur site (institutions, locaux associatifs, entreprises).',
+      'Ateliers collectifs sur mesure alliant relaxation sonore en groupe et création musicale collaborative pour fédérer les participants.',
+    ),
   },
   {
     titre: '5. Créer un espace tranquillisant en milieu de soins',
@@ -158,54 +107,39 @@ const PRESTATIONS: Prestation[] = [
         alt: 'Mains posées les unes sur les autres, tenant une fleur rose',
       },
     ],
-    details: [
-      {
-        etiquette: 'Objectif',
-        texte:
-          'Apaiser l’anxiété, accompagner la douleur et humaniser l’environnement médicalisé.',
-      },
-      {
-        etiquette: 'Prestation',
-        texte:
-          'Interventions au chevet du patient ou dans les espaces communs, en coordination avec les équipes soignantes, pour instaurer une atmosphère sereine et réconfortante.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Patients, résidents, personnel soignant et proches.',
-      },
-      {
-        etiquette: 'Lieux',
-        texte:
-          'Hôpitaux, cliniques, EMS, centres de soins palliatifs.',
-      },
-    ],
+    details: details(
+      'Apaiser l’anxiété, accompagner la douleur et humaniser l’environnement médicalisé.',
+      'Patients, résidents, personnel soignant et proches — hôpitaux, cliniques, EMS, centres de soins palliatifs.',
+      'Interventions au chevet du patient ou dans les espaces communs, en coordination avec les équipes soignantes, pour instaurer une atmosphère sereine et réconfortante.',
+    ),
   },
   {
-    titre: '6. Apaiser le stress et retrouver le calme mental',
+    titre: '6. Encourager la mobilité et reprendre confiance en ses capacités',
     medias: [
       {
         image: 'harpe-voiles.jpg',
         alt: 'Petite harpe blanche entourée de voiles colorés roses, orange et jaunes',
       },
     ],
-    details: [
+    details: details(
+      'Stimuler le mouvement en douceur (motricité fine, coordination, amplitude) et valoriser ce que le corps peut accomplir même lorsqu’il est limité par la maladie, le handicap ou le vieillissement.',
+      'Personnes en rééducation, en perte d’autonomie ou vivant avec un handicap — en institutions spécialisées, en EMS, à domicile.',
+      'Séance individuelle adaptée à la posture et aux possibilités physiques de chacun (harpe légèrement posée) où le geste musical devient source de plaisir et de fierté, sans notion de performance.',
+    ),
+  },
+  {
+    titre: '7. Créer une ambiance douce et enveloppante pour vos cérémonies',
+    medias: [
       {
-        etiquette: 'Séance de relaxation profonde',
-        texte:
-          'Un bain sonore sur mesure aux vibrations de la harpe pour relâcher les tensions nerveuses et ralentir le rythme cardiaque.',
-      },
-      {
-        etiquette: 'Accompagnement au lâcher-prise',
-        texte:
-          'Une séance ciblée pour calmer le mental agité et favoriser l’ancrage dans l’instant présent.',
-      },
-      {
-        etiquette: 'Public cible',
-        texte:
-          'Personnes surmenées, anxieuses ou en période de transition difficile.',
+        image: 'harpe-voiles-fond.jpg',
+        alt: 'Harpe blanche vue d’en bas, au milieu de voiles roses, orange et jaunes qui flottent devant un ciel bleu',
       },
     ],
+    details: details(
+      'Illuminer les moments de joie ou soutenir et apaiser les instants de recueillement (funérailles, hommages, rituels de passage) par une présence musicale sensible et sur mesure.',
+      'Couples, familles, proches ou officiants — mariages, baptêmes, cérémonies laïques, funérailles, hommages.',
+      'Accompagnement musical sur mesure pour ponctuer les temps forts : morceaux choisis ou improvisations douces et apaisantes.',
+    ),
   },
 ]
 
