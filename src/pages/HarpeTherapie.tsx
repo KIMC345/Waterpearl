@@ -95,6 +95,10 @@ const PRESTATIONS: Prestation[] = [
         image: 'harpe-therapie-groupe.jpg',
         alt: 'Séance de groupe en maison de retraite : résidents en cercle avec des clochettes autour d’une harpiste',
       },
+      {
+        image: 'harpes-clochettes.jpg',
+        alt: 'Deux harpes et une rangée de clochettes colorées posées sur le parquet, au milieu d’un cercle de participants assis, certains en fauteuil roulant',
+      },
     ],
     details: details(
       'Stimuler la cohésion, l’écoute mutuelle et la dynamique de groupe par une expérience musicale partagée.',
@@ -110,8 +114,14 @@ const PRESTATIONS: Prestation[] = [
         alt: 'Harpiste jouant dans une chambre de néonatologie pendant qu’une soignante s’occupe d’un bébé en couveuse',
       },
       {
-        image: 'palliatif.jpg',
-        alt: 'Mains posées les unes sur les autres, tenant une fleur rose',
+        image: 'hopital-harpe-rouge.jpg',
+        entiere: true,
+        alt: 'Harpiste jouant d’une harpe rouge dans une chambre d’hôpital, face à une maman en blouse qui tient son nouveau-né contre elle',
+      },
+      {
+        image: 'hopital-couloir.jpg',
+        entiere: true,
+        alt: 'Harpiste masquée assise à sa harpe dans un couloir d’hôpital, souriant à une soignante qui porte un nouveau-né',
       },
     ],
     details: details(
