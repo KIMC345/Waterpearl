@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { ROUTES, type RoutePath } from './routes.ts'
 import Layout from './components/Layout.tsx'
+import RetourEnHaut from './components/RetourEnHaut.tsx'
 import Home from './pages/Home.tsx'
 import HarpeTherapie from './pages/HarpeTherapie.tsx'
 import LaHarpeTherapie from './pages/LaHarpeTherapie.tsx'
@@ -26,32 +27,35 @@ const PAGES: Record<RoutePath, ComponentType> = {
 
 export default function App() {
   return (
-    <Routes>
-      {ROUTES.map(({ path, title }) => {
-        const Page = PAGES[path]
-        return (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <Layout title={title}>
-                <Page />
-              </Layout>
-            }
-          />
-        )
-      })}
-      <Route
-        path="*"
-        element={
-          <Layout title="Page introuvable">
-            <div className="page">
-              <h1>Page introuvable</h1>
-              <p>Cette page n'existe pas.</p>
-            </div>
-          </Layout>
-        }
-      />
-    </Routes>
+    <>
+      <RetourEnHaut />
+      <Routes>
+        {ROUTES.map(({ path, title }) => {
+          const Page = PAGES[path]
+          return (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <Layout title={title}>
+                  <Page />
+                </Layout>
+              }
+            />
+          )
+        })}
+        <Route
+          path="*"
+          element={
+            <Layout title="Page introuvable">
+              <div className="page">
+                <h1>Page introuvable</h1>
+                <p>Cette page n'existe pas.</p>
+              </div>
+            </Layout>
+          }
+        />
+      </Routes>
+    </>
   )
 }

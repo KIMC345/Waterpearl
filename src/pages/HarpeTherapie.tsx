@@ -58,6 +58,16 @@ const PRESTATIONS: Prestation[] = [
         image: 'yoga.jpg',
         alt: 'Salle de yoga avec tapis et coussins, une harpe et un handpan installés au fond',
       },
+      {
+        image: 'harpe-ponton-fleurs.jpg',
+        entiere: true,
+        alt: 'Fleurs violettes au premier plan, et une harpe posée sur un ponton en bois au bord de l’eau, sous les arbres',
+      },
+      {
+        image: 'harpe-jaune-arbre.jpg',
+        entiere: true,
+        alt: 'Petite harpe jaune posée au pied d’un grand arbre, avec un tournesol devant elle',
+      },
     ],
     details: details(
       'Apaiser le système nerveux, diminuer le stress, améliorer le sommeil et retrouver un équilibre intérieur.',
@@ -148,8 +158,13 @@ const PRESTATIONS: Prestation[] = [
     titre: '7. Créer une ambiance douce et enveloppante pour vos cérémonies',
     medias: [
       {
-        image: 'harpe-voiles-fond.jpg',
-        alt: 'Harpe blanche vue d’en bas, au milieu de voiles roses, orange et jaunes qui flottent devant un ciel bleu',
+        image: 'harpe-bougies.jpg',
+        entiere: true,
+        alt: 'Petite harpe et pupitre installés dans une salle tamisée, entourés de bougies posées au sol',
+      },
+      {
+        image: 'harpe-parasol.jpg',
+        alt: 'Grande harpe et deux pupitres installés en plein air sous un parasol à rayures jaunes et blanches, devant des arbres',
       },
     ],
     details: details(
