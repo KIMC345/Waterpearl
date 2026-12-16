@@ -166,6 +166,10 @@ const PRESTATIONS: Prestation[] = [
         image: 'harpe-parasol.jpg',
         alt: 'Grande harpe et deux pupitres installés en plein air sous un parasol à rayures jaunes et blanches, devant des arbres',
       },
+      {
+        image: 'mariage-foret.jpg',
+        alt: 'Cérémonie de mariage en forêt : les invités assis de dos regardent les mariés debout sous une arche de voiles blancs et de roses rouges',
+      },
     ],
     details: details(
       'Illuminer les moments de joie ou soutenir et apaiser les instants de recueillement (funérailles, hommages, rituels de passage) par une présence musicale sensible et sur mesure.',
