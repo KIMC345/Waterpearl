@@ -7,7 +7,8 @@ import { img, partition } from '../image.ts'
 // Pour remplacer un PDF existant : garder le même nom de fichier et ajouter ou
 // augmenter le numéro ici ('heaven.pdf?v=2', puis '?v=3'...). Sans cela, les
 // navigateurs peuvent continuer à montrer l'ancienne version gardée en mémoire.
-// "description" est facultative : laissez-la vide ('') pour ne rien afficher.
+// "instrument", "compositrice" et "description" sont facultatifs : laissez-les
+// vides ('') pour ne rien afficher.
 type Partition = {
   titre: string
   compositrice: string
@@ -20,43 +21,43 @@ type Partition = {
 const PARTITIONS: Partition[] = [
   {
     titre: 'Heaven',
-    compositrice: 'Ngoc-Thuy Tu Cousinard',
-    instrument: 'Harpe',
+    compositrice: '',
+    instrument: '',
     pdf: 'heaven.pdf?v=2',
     couverture: 'partition-heaven.jpg',
-    description: '[Description de la partition à écrire]',
+    description: '',
   },
   {
     titre: 'Healing Souls',
-    compositrice: 'Ngoc-Thuy Tu Cousinard',
-    instrument: 'Harpe',
+    compositrice: '',
+    instrument: '',
     pdf: 'healing-souls.pdf',
     couverture: 'partition-healing-souls.jpg',
-    description: '[Description de la partition à écrire]',
+    description: '',
   },
   {
     titre: 'Trust in My Love',
-    compositrice: 'Ngoc-Thuy Tu Cousinard',
-    instrument: 'Soprano et harpe',
+    compositrice: '',
+    instrument: '',
     pdf: 'trust-in-my-love.pdf',
     couverture: 'partition-trust-in-my-love.jpg',
-    description: '[Description de la partition à écrire]',
+    description: '',
   },
   {
     titre: 'Un Corazón Valiente',
-    compositrice: 'Ngoc-Thuy Tu Cousinard',
-    instrument: 'Harpe',
+    compositrice: '',
+    instrument: '',
     pdf: 'un-corazon-valiente.pdf',
     couverture: 'partition-un-corazon-valiente.jpg',
-    description: '[Description de la partition à écrire]',
+    description: '',
   },
   {
     titre: 'Voyage intérieur',
-    compositrice: 'Ngoc-Thuy Tu Cousinard',
-    instrument: 'Harpe',
+    compositrice: '',
+    instrument: '',
     pdf: 'voyage-interieur.pdf',
     couverture: 'partition-voyage-interieur.jpg',
-    description: '[Description de la partition à écrire]',
+    description: '',
   },
 ]
 
@@ -80,9 +81,11 @@ export default function HarpSheets() {
 
           <div className="partition-infos">
             <h2 className="partition-titre">{p.titre}</h2>
-            <p className="partition-details">
-              {p.instrument} · {p.compositrice}
-            </p>
+            {(p.instrument || p.compositrice) && (
+              <p className="partition-details">
+                {[p.instrument, p.compositrice].filter(Boolean).join(' · ')}
+              </p>
+            )}
             {p.description && <p className="partition-description">{p.description}</p>}
 
             <div className="partition-boutons">
