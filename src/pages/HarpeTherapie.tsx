@@ -11,6 +11,8 @@ import Album, { type Media } from '../components/Album.tsx'
 //   { fichier: 'ma-video.mp4', titre: 'Titre de la vidéo' },      (public/video/, moins de ~20 Mo)
 // Pour une vidéo, on peut ajouter affiche: 'ma-photo.jpg' : l'image montrée
 // avant la lecture.
+// Pour une photo en hauteur ou petite, ajouter entiere: true : elle est montrée
+// en entier (sans recadrage) sur un fond flou, au lieu d'être agrandie.
 type Prestation = {
   titre: string
   details: { etiquette: string; texte: string }[]
@@ -67,12 +69,17 @@ const PRESTATIONS: Prestation[] = [
     titre: '3. Garder et nourrir le lien affectif',
     medias: [
       {
+        image: 'ehpad2.jpg',
+        alt: 'Harpiste jouant pour une résidente en fauteuil roulant, qui touche les cordes d’une petite harpe, dans sa chambre',
+      },
+      {
         image: 'creche.jpg',
         alt: 'Harpiste jouant de la harpe à côté de bébés',
       },
       {
-        image: 'ehpad2.jpg',
-        alt: 'Harpiste jouant pour une résidente en fauteuil roulant, qui touche les cordes d’une petite harpe, dans sa chambre',
+        image: 'bebe-harpe.png',
+        entiere: true,
+        alt: 'Bébé sur les genoux d’un adulte, la main tendue vers les cordes d’une harpe, sous le regard souriant d’une harpiste',
       },
     ],
     details: details(

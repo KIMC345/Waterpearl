@@ -4,8 +4,11 @@ import { idYoutube } from '../videos.ts'
 
 // Un élément de l'album : une photo, une vidéo YouTube ou un court MP4.
 // "affiche" (facultatif) : image de public/images/ montrée avant la lecture.
+// "entiere: true" (facultatif) : la photo est montrée en entier, sans être
+// recadrée, sur un fond flou fait de la même photo. Utile pour une photo en
+// hauteur ou de petite taille.
 export type Media =
-  | { image: string; alt: string }
+  | { image: string; alt: string; entiere?: boolean }
   | { youtube: string; titre: string; affiche?: string }
   | { fichier: string; titre: string; affiche?: string }
 
@@ -53,7 +56,12 @@ export default function Album({ medias }: { medias: Media[] }) {
       <div className="album-piste" ref={piste} onScroll={suivre}>
         {medias.map((m, i) => (
           <div key={i} className="album-element" inert={i !== actif}>
-            {'image' in m ? (
+            {'image' in m && m.entiere ? (
+              <div className="album-entiere">
+                <img className="album-fond" src={img(m.image)} alt="" />
+                <img className="album-media" src={img(m.image)} alt={m.alt} />
+              </div>
+            ) : 'image' in m ? (
               <img className="album-media" src={img(m.image)} alt={m.alt} />
             ) : enLecture === i ? (
               <Lecteur m={m} />
