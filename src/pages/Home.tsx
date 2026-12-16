@@ -4,26 +4,31 @@ import { img } from '../image.ts'
 export default function Home() {
   return (
     <>
-      <section className="accueil">
-        <img
-          className="accueil-rond"
-          src={img('harpiste-sous-eau.jpg')}
-          alt="Harpiste jouant d'une petite harpe blanche sous l'eau, entourée de bulles"
-        />
-        <h1 className="accueil-titre">
-          Waterpearl
-          <br />
-          Harp
-        </h1>
-        <img
-          className="accueil-portrait"
-          src={img('harpe-voiles.jpg')}
-          alt="Petite harpe blanche entourée de voiles colorés roses, orange et jaunes"
-        />
-      </section>
+      {/* Premier écran : titre, photo et phrase d’accueil. Sur téléphone, il
+          remplit l’écran et le reste du texte n’apparaît qu’en faisant défiler. */}
+      <div className="accueil-ecran">
+        <section className="accueil">
+          <img
+            className="accueil-rond"
+            src={img('harpiste-sous-eau.jpg')}
+            alt="Harpiste jouant d'une petite harpe blanche sous l'eau, entourée de bulles"
+          />
+          <h1 className="accueil-titre">
+            Waterpearl
+            <br />
+            Harp
+          </h1>
+          <img
+            className="accueil-portrait"
+            src={img('harpe-voiles.jpg')}
+            alt="Petite harpe blanche entourée de voiles colorés roses, orange et jaunes"
+          />
+        </section>
+
+        <p className="accueil-texte accueil-bienvenue">Bienvenue sur mon site dédié à la harpe.</p>
+      </div>
 
       <section className="accueil-texte">
-        <p>Bienvenue sur mon site dédié à la harpe.</p>
         <p>
           Vous y découvrirez les différentes applications de la harpe thérapie, ainsi que les
           nombreux bienfaits qu’elle peut offrir, tant sur le plan émotionnel que physique.
