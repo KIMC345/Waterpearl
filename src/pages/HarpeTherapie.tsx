@@ -158,17 +158,17 @@ const PRESTATIONS: Prestation[] = [
     titre: '7. Créer une ambiance douce et enveloppante pour vos cérémonies',
     medias: [
       {
-        image: 'harpe-bougies.jpg',
-        entiere: true,
-        alt: 'Petite harpe et pupitre installés dans une salle tamisée, entourés de bougies posées au sol',
+        image: 'mariage-foret.jpg',
+        alt: 'Cérémonie de mariage en forêt : les invités assis de dos regardent les mariés debout sous une arche de voiles blancs et de roses rouges',
       },
       {
         image: 'harpe-parasol.jpg',
         alt: 'Grande harpe et deux pupitres installés en plein air sous un parasol à rayures jaunes et blanches, devant des arbres',
       },
       {
-        image: 'mariage-foret.jpg',
-        alt: 'Cérémonie de mariage en forêt : les invités assis de dos regardent les mariés debout sous une arche de voiles blancs et de roses rouges',
+        image: 'harpe-bougies.jpg',
+        entiere: true,
+        alt: 'Petite harpe et pupitre installés dans une salle tamisée, entourés de bougies posées au sol',
       },
     ],
     details: details(

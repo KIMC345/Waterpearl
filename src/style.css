@@ -870,6 +870,15 @@ footer {
   color: var(--texte-doux);
 }
 
+footer p { margin: 0.4rem 0 0; }
+
+/* Logo au-dessus du copyright, même teinte que celui du bandeau */
+.pied-logo {
+  width: 2.6rem;
+  height: 2.6rem;
+  filter: brightness(0.75);
+}
+
 
 /* ---------- Écran moyen : onglets sur leur propre ligne, sous le logo ---------- */
 @media (max-width: 1050px) {
