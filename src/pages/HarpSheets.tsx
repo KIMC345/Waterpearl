@@ -59,6 +59,14 @@ const PARTITIONS: Partition[] = [
     couverture: 'partition-voyage-interieur.jpg',
     description: '',
   },
+  {
+    titre: 'Habanera Rose',
+    compositrice: '',
+    instrument: '',
+    pdf: 'habanera-rose.pdf',
+    couverture: 'partition-habanera-rose.jpg',
+    description: '',
+  },
 ]
 
 export default function HarpSheets() {
