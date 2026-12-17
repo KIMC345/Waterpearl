@@ -52,7 +52,7 @@ export default function Bio() {
         <h2>Diplômes</h2>
         <ul>
           <li>
-            Diplômée en harpe thérapie (2024) et certifiée par le{' '}
+            Diplômée en harpe thérapie (2025) et certifiée par le{' '}
             <a href="https://www.nsbtm.org/find-a-therapeutic-musician" target="_blank" rel="noopener">
               National Standards Board for Therapeutic Musicians
             </a>{' '}

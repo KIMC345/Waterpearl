@@ -42,7 +42,7 @@ const PHOTOS: Photo[] = [
     image: 'projet-rencontre.jpg',
     alt: "Harpiste en robe jaune assise sous l'eau à côté d'une harpe, un long voile coloré flottant derrière elle",
     texte:
-      "Sous ses cordes élégantes et son timbre envoûtant, la harpe murmure aux cœurs et ne laisse que rarement indifférent. Dès les premières notes, une magie subtile s'installe, comme une caresse sonore qui éveille les souvenirs et fait vibrer l'âme. Sa silhouette gracile captive le regard, tandis que ses sons cristallins tissent un lien intime entre la musique et le silence. C'est un instrument qui parle sans paroles, qui chante les secrets du vent, de l'eau et des étoiles. Rencontrer la harpe, c'est plonger dans un univers où la beauté se fait musique, et où chaque vibration révèle un peu plus la profondeur de nos émotions.",
+      "Sous ses cordes élégantes et son timbre envoûtant, elle murmure aux cœurs et ne laisse que rarement indifférent. Rencontrer la harpe, c'est plonger dans un univers où la beauté se fait musique, et où chaque vibration révèle un peu plus la profondeur de nos émotions.",
   },
   {
     titre: 'Retrouver énergie et équilibre',

@@ -21,12 +21,9 @@ export default function Contact() {
 
         <h2 className="contact-etiquette">Mes lieux d’intervention</h2>
         <ul className="contact-lieux">
-          <li>EMS Fort-Barreau – 2024-2025</li>
-          <li>EMS des Tilleuls – 2024 à aujourd’hui</li>
-          <li>
-            Yoga Samadhi (Espace Renaissance) / Yoga Flamme (Genève) – 2023 à
-            aujourd’hui
-          </li>
+          <li>EMS Fort-Barreau</li>
+          <li>EMS des Tilleuls</li>
+          <li>Yoga Samadhi (Espace Renaissance) / Yoga Flamme (Genève)</li>
           <li>Musée d’Ariana (Arts pour tous)</li>
         </ul>
       </div>
