@@ -971,17 +971,15 @@ footer {
 
   .accueil-texte { padding: 2rem 1rem 0; font-size: 1.15rem; }
 
-  /* Premier écran : titre, photo et phrase d'accueil remplissent l'écran
-     (moins le bandeau du haut, environ 10.5rem) ; le reste du texte n'apparaît
-     qu'en faisant défiler. */
-  .accueil-ecran { min-height: calc(100svh - 10.5rem); }
+  /* Premier écran : titre, photo et phrase d'accueil, suivis directement
+     du reste du texte. */
   .accueil-ecran .accueil { padding-bottom: 0; }
   .accueil-bienvenue {
     padding: 1.25rem 1rem 0;
     margin-bottom: 0;
     text-align: center;
   }
-  .accueil-ecran + .accueil-texte { padding-top: 1.5rem; }
+  .accueil-ecran + .accueil-texte { padding-top: 1.1rem; }
   .accueil-actions { gap: 4rem; margin: 2.5rem auto 3rem; padding: 2.5rem 1.25rem; }
   .lien-majuscules { font-size: 1rem; letter-spacing: 0.15em; }
   .prestations-rdv .lien-majuscules { font-size: 1.4rem; }

@@ -207,14 +207,6 @@ export default function HarpeTherapie() {
             vecteur pour créer le lien, favoriser l’expression et la créativité, apporter bien-être
             et harmonie.
           </p>
-          <p>
-            Mon accompagnement s’adresse aussi bien aux particuliers en séance individuelle qu’aux
-            groupes lors d’ateliers collectifs.
-          </p>
-          <p>
-            En parallèle, j’offre mes services pour vos cérémonies et autres moments précieux afin
-            de créer une atmosphère intime, délicate et enveloppante.
-          </p>
           <p>Mon offre s’adapte à vos besoins et se déploie à différents niveaux :</p>
         </div>
       </section>
