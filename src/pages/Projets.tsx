@@ -72,6 +72,13 @@ export default function Projets() {
     <div className="page projets">
       <h1 className="titre-page">La harpe, source de création et tisseuse de liens</h1>
 
+      {/* Photo décorative dans un cercle, comme sur la page Harpe thérapie :
+          mains sous l'eau dans un voile rose perlé, recadrées sur les mains.
+          alt vide, les lecteurs d'écran la passent. */}
+      <div className="ht-ovale">
+        <img src={img('projets-mains.jpg')} alt="" />
+      </div>
+
       <section className="projets-intro">
         <p>
           Avec ma compagne la harpe, je suis allée à la rencontre de personnes exceptionnelles,

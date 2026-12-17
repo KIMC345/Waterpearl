@@ -67,6 +67,14 @@ const PARTITIONS: Partition[] = [
     couverture: 'partition-habanera-rose.jpg',
     description: '',
   },
+  {
+    titre: 'Dancing Angels',
+    compositrice: '',
+    instrument: '',
+    pdf: 'dancing-angels.pdf',
+    couverture: 'partition-dancing-angels.jpg',
+    description: '',
+  },
 ]
 
 export default function HarpSheets() {
