@@ -210,9 +210,8 @@ export default function HarpeTherapie() {
           <p>
             Praticienne en Harpe Thérapie, j’ai à cœur de faire de cet instrument un véritable
             vecteur pour créer le lien, favoriser l’expression et la créativité, apporter bien-être
-            et harmonie.
+            et harmonie. Mon offre s’adapte à vos besoins et se déploie à différents niveaux :
           </p>
-          <p>Mon offre s’adapte à vos besoins et se déploie à différents niveaux :</p>
         </div>
       </section>
 

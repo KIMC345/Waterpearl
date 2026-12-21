@@ -1050,6 +1050,14 @@ footer p { margin: 0.4rem 0 0; }
 
 .ht-liens-titre + .accueil-actions { margin-top: 1.5rem; }
 
+/* Sur ordinateur : texte de même taille et même largeur (marges gauche et
+   droite) que le texte de l'accueil. */
+@media (min-width: 801px) {
+  .harpe-therapie-intro { max-width: 1150px; padding-left: 2rem; padding-right: 2rem; }
+  .ht-texte { max-width: none; }
+  .ht-texte p { margin: 0 0 1.6rem; font-size: 1.35rem; line-height: 1.75; }
+}
+
 /* Sur téléphone : même taille que la photo ronde de l'accueil */
 @media (max-width: 800px) {
   .ht-ovale { width: 210px; }
@@ -1196,4 +1204,27 @@ footer p { margin: 0.4rem 0 0; }
   .partition-couverture { width: min(240px, 80%); margin: 0 auto; }
   .partition p { text-align: center; }
   .partition-boutons { justify-content: center; }
+}
+
+/* Sur ordinateur : texte de même taille et même largeur (marges gauche et
+   droite égales) que le texte de l'accueil, sur les pages Prestations
+   (texte d'intro), Projets et Bio. Placé en fin de fichier pour passer
+   avant les règles générales (.page, .projets p…). */
+@media (min-width: 801px) {
+  .prestations-intro .texte-page { max-width: 1086px; line-height: 1.75; }
+  .prestations-intro .texte-page p { margin: 0 0 1.6rem; font-size: 1.35rem; }
+
+  .projets { max-width: 1150px; padding-left: 2rem; padding-right: 2rem; }
+  .projets p { font-size: 1.35rem; line-height: 1.75; }
+  /* Titre de la page Projets sur une seule ligne */
+  .projets > .titre-page { white-space: nowrap; font-size: min(2.8rem, 3.6vw); }
+
+  .bio { max-width: 1150px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+  .bio > .titre-page { padding: 0; }
+  .bio-haut { padding: 1rem 0 0; }
+  .bio-histoire { max-width: none; margin-left: 0; margin-right: 0; padding: 0; }
+  .bio-bonjour p,
+  .bio-histoire p,
+  .bio-formation ul { font-size: 1.35rem; line-height: 1.75; }
+  .bio-formation .bio-formation-note { font-size: 1.15rem; }
 }
