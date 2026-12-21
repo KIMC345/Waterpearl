@@ -1237,3 +1237,28 @@ footer p { margin: 0.4rem 0 0; }
   .bio-formation ul { font-size: 1.35rem; line-height: 1.75; }
   .bio-formation .bio-formation-note { font-size: 1.15rem; }
 }
+
+/* Sur ordinateur : partitions en lignes de trois. Dans chaque carte, la
+   couverture est au-dessus et les infos centrées en dessous. */
+@media (min-width: 801px) {
+  .partitions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    max-width: 1150px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .partitions > .titre-page { grid-column: 1 / -1; margin-bottom: 0; }
+  .partition {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    text-align: center;
+  }
+  .partition-couverture { width: min(220px, 80%); margin: 0 auto; }
+  .partition-titre { font-size: 2rem; }
+  .partition p { text-align: center; }
+  .partition-boutons { justify-content: center; }
+}
