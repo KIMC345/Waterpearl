@@ -14,15 +14,11 @@ export default function Home() {
             alt="Harpiste jouant d'une petite harpe blanche sous l'eau, entourée de bulles"
           />
           <h1 className="accueil-titre">
-            Waterpearl
+            Waterpearl{' '}
+            {/* Retour à la ligne sur téléphone seulement (caché sur ordinateur) */}
             <br />
             Harp
           </h1>
-          <img
-            className="accueil-portrait"
-            src={img('harpe-voiles.jpg')}
-            alt="Petite harpe blanche entourée de voiles colorés roses, orange et jaunes"
-          />
         </section>
 
         <p className="accueil-texte accueil-bienvenue">Bienvenue sur mon site dédié à la harpe.</p>

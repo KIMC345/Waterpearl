@@ -162,15 +162,23 @@ main p {
   text-align: center;
 }
 
-.accueil-portrait {
-  justify-self: end;
-  align-self: start;
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 7 / 10;
-  object-fit: cover;
-  border: 3px solid var(--cadre);
-  box-shadow: 0 4px 14px rgba(var(--ombre), 0.2);
+/* Sur ordinateur : le titre centré, la photo ronde juste en dessous, le tout
+   assez petit pour tenir en entier dans le premier écran. */
+@media (min-width: 801px) {
+  .accueil {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: 2rem 2rem 1rem;
+  }
+  .accueil-titre {
+    order: -1;
+    align-self: center;
+    font-size: clamp(3rem, min(6.5vw, 11vh), 6.5rem);
+  }
+  .accueil-titre br { display: none; } /* titre sur une seule ligne */
+  /* même taille que la photo ronde de la page Harpe thérapie */
+  .accueil-rond { max-width: 330px; }
 }
 
 /* Texte de présentation sous le titre */
@@ -187,7 +195,7 @@ main p {
 
 /* Phrase d'accueil, à part du reste du texte pour le premier écran du
    téléphone ; sur ordinateur, elle se présente comme avant. */
-.accueil-bienvenue { padding-bottom: 0; margin-bottom: 1.6rem; }
+.accueil-bienvenue { padding-bottom: 0; margin-bottom: 1.6rem; text-align: center; }
 .accueil-ecran + .accueil-texte { padding-top: 0; }
 
 /* Cadre autour des deux liens : même bord blanc et même ombre douce que
@@ -975,8 +983,6 @@ footer p { margin: 0.4rem 0 0; }
   }
   .accueil-titre { order: -1; align-self: center; }
   .accueil-rond { max-width: 210px; }
-  /* Sur téléphone, on n'affiche pas la photo de la harpe aux voiles. */
-  .accueil-portrait { display: none; }
 
   .accueil-texte { padding: 2rem 1rem 0; font-size: 1.15rem; }
 
