@@ -1,7 +1,9 @@
 // GitHub Pages ne sert que des fichiers existants : /a-propos renverrait une
 // erreur 404. On copie donc dist/index.html dans dist/<page>/index.html pour
 // chaque page de src/routes.ts, plus un 404.html pour les adresses inconnues.
-import { copyFileSync, mkdirSync } from 'node:fs'
+// Il écrit aussi dist/sitemap.xml (plan du site pour les moteurs de recherche)
+// à partir de la même liste, annoncé dans public/robots.txt.
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROUTES } from '../src/routes.ts'
 
@@ -16,4 +18,13 @@ for (const { path } of ROUTES) {
 }
 copyFileSync(index, join(dist, '404.html'))
 
-console.log(`Pages générées : ${ROUTES.length} (+ 404.html)`)
+// Adresses avec « / » final : c'est la forme que GitHub Pages sert sans redirection.
+const SITE = 'https://waterpearlharp.ch'
+const urls = ROUTES.map(({ path }) =>
+  `  <url><loc>${SITE}${path === '/' ? '/' : `${path}/`}</loc></url>`)
+writeFileSync(join(dist, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.join('\n') + '\n</urlset>\n')
+
+console.log(`Pages générées : ${ROUTES.length} (+ 404.html, sitemap.xml)`)

@@ -147,7 +147,9 @@ Le design suit la charte graphique « Brandboard Waterpearl Harp ».
   redirige tous les visiteurs.
 - GitHub Pages ne connaît que des fichiers : `scripts/postbuild.mjs` copie
   `index.html` dans `dist/<page>/index.html` pour chaque page de `routes.ts`
-  (sinon `/bio` renverrait une erreur 404), plus un `404.html`.
+  (sinon `/bio` renverrait une erreur 404), plus un `404.html`. Il écrit aussi
+  `sitemap.xml` (plan du site, déclaré dans Google Search Console) à partir de
+  `routes.ts` ; `public/robots.txt` l'annonce aux moteurs de recherche.
 
 ## 10. Git
 
