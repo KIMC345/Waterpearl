@@ -1262,3 +1262,9 @@ footer p { margin: 0.4rem 0 0; }
   .partition p { text-align: center; }
   .partition-boutons { justify-content: center; }
 }
+
+/* Sur ordinateur (menu sur la même ligne que le logo) : menu un peu
+   décalé vers la gauche. Augmenter la valeur pour le décaler davantage. */
+@media (min-width: 1051px) {
+  .onglets-cadre { padding-right: 5rem; }
+}
