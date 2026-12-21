@@ -7,6 +7,7 @@ import Home from './pages/Home.tsx'
 import HarpeTherapie from './pages/HarpeTherapie.tsx'
 import LaHarpeTherapie from './pages/LaHarpeTherapie.tsx'
 import Projets from './pages/Projets.tsx'
+import ProjetMiseEnImage from './pages/ProjetMiseEnImage.tsx'
 import HarpSheets from './pages/HarpSheets.tsx'
 // import AudioVideos from './pages/AudioVideos.tsx' // page retirée pour l'instant
 import Bio from './pages/Bio.tsx'
@@ -19,6 +20,7 @@ const PAGES: Record<RoutePath, ComponentType> = {
   '/harpe-therapie': LaHarpeTherapie,
   '/prestations': HarpeTherapie,
   '/projets': Projets,
+  '/projets/harpe-therapie-mise-en-image': ProjetMiseEnImage,
   '/harp-sheets': HarpSheets,
   // '/audio-videos': AudioVideos,
   '/bio': Bio,

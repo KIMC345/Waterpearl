@@ -69,7 +69,7 @@ export default function Nav() {
             <Chevron vers="gauche" />
           </button>
           <nav className="onglets" ref={menu} onScroll={mettreAJour}>
-            {ROUTES.map(({ path, title }) => (
+            {ROUTES.filter((r) => !('menu' in r && r.menu === false)).map(({ path, title }) => (
               <NavLink
                 key={path}
                 to={path}

@@ -7,6 +7,8 @@ export const ROUTES = [
   { path: '/harpe-therapie', title: 'Harpe thérapie' },
   { path: '/prestations', title: 'Prestations' },
   { path: '/projets', title: 'Projets' },
+  // Suite d'un projet, ouverte depuis la page Projets ; menu: false la cache du menu.
+  { path: '/projets/harpe-therapie-mise-en-image', title: 'La harpe thérapie mise en image', menu: false },
   { path: '/harp-sheets', title: 'Partitions' },
   // Page retirée pour l'instant (fichier gardé : src/pages/AudioVideos.tsx).
   // Pour la remettre : décommenter cette ligne et les deux lignes dans App.tsx.
