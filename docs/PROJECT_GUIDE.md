@@ -9,7 +9,7 @@
 **Waterpearl** est un wiki consacré à la musique et à la harpothérapie.
 
 - Dépôt GitHub : https://github.com/KIMC345/Waterpearl
-- Site en ligne : https://kimc345.github.io/Waterpearl/
+- Site en ligne : https://waterpearlharp.ch
 
 ## 2. Technologie
 
@@ -101,8 +101,8 @@ automatiquement `routes.ts` : pas besoin de les modifier.
    // ...
    <img src={img('ma-photo.jpg')} alt="Description de l'image" />
    ```
-   Ne pas écrire `src="/images/ma-photo.jpg"` : le site est publié sous
-   `/Waterpearl/`, et cette adresse ne fonctionnerait pas en ligne.
+   Ne pas écrire `src="/images/ma-photo.jpg"` : passer par `img()`, qui
+   ajoute le préfixe `base` de `vite.config.ts` si l'adresse du site change.
 3. Toujours remplir `alt` (accessibilité).
 4. Préférer des images légères (JPG/WebP, moins de ~500 Ko).
 5. N'utiliser que des images dont on a les droits.
@@ -139,12 +139,12 @@ Le design suit la charte graphique « Brandboard Waterpearl Harp ».
 - Chaque push sur `main` lance `.github/workflows/deploy.yml`, qui construit
   le site et le publie. Suivi dans l'onglet **Actions** du dépôt GitHub.
 - Réglage requis une fois : **Settings → Pages → Source : GitHub Actions**.
-- Adresse : `kimc345.github.io/Waterpearl/`, d'où `base: '/Waterpearl/'` dans
-  `vite.config.ts` (repris par le routeur et par `img()`).
-- Pour un domaine personnalisé plus tard : l'acheter, configurer ses DNS,
-  le déclarer dans **Settings → Pages → Custom domain**, ajouter
-  `public/CNAME` et passer `base` à `'/'`. Ne jamais déclarer un domaine
-  qui ne fonctionne pas encore : GitHub y redirige tous les visiteurs.
+- Adresse : `https://waterpearlharp.ch` (domaine chez Infomaniak, DNS pointant
+  vers GitHub Pages), déclaré dans `public/CNAME` et dans
+  **Settings → Pages → Custom domain**. Le site est à la racine, d'où
+  `base: '/'` dans `vite.config.ts` (repris par le routeur et par `img()`).
+- Ne jamais déclarer un domaine qui ne fonctionne pas encore : GitHub y
+  redirige tous les visiteurs.
 - GitHub Pages ne connaît que des fichiers : `scripts/postbuild.mjs` copie
   `index.html` dans `dist/<page>/index.html` pour chaque page de `routes.ts`
   (sinon `/bio` renverrait une erreur 404), plus un `404.html`.

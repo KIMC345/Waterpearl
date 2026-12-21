@@ -2,7 +2,7 @@
 A wiki dedicated to music and harp-therapy
 
 Site React + TypeScript + Vite, publié gratuitement avec GitHub Pages sur
-[kimc345.github.io/Waterpearl](https://kimc345.github.io/Waterpearl/).
+[waterpearlharp.ch](https://waterpearlharp.ch).
 
 ## Démarrer
 
