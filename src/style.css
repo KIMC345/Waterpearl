@@ -1221,7 +1221,16 @@ footer p { margin: 0.4rem 0 0; }
 
   .bio { max-width: 1150px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
   .bio > .titre-page { padding: 0; }
-  .bio-haut { padding: 1rem 0 0; }
+  /* Comme la page Harpe thérapie : photo ronde centrée sous le titre,
+     puis le texte en dessous sur toute la largeur. */
+  .bio-haut { display: block; padding: 0; }
+  .bio-photo {
+    display: block;
+    width: 330px;
+    max-width: 330px;
+    margin: 1rem auto 3rem;
+    box-shadow: 0 14px 34px rgba(var(--ombre), 0.22);
+  }
   .bio-histoire { max-width: none; margin-left: 0; margin-right: 0; padding: 0; }
   .bio-bonjour p,
   .bio-histoire p,
