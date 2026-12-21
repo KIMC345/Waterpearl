@@ -144,8 +144,13 @@ const PRESTATIONS: Prestation[] = [
     titre: '6. Encourager la mobilité et reprendre confiance en ses capacités',
     medias: [
       {
-        image: 'harpe-voiles.jpg',
-        alt: 'Petite harpe blanche entourée de voiles colorés roses, orange et jaunes',
+        image: 'harpe-jaune-mains.jpg',
+        entiere: true,
+        alt: 'Une personne âgée en peignoir tient une petite harpe jaune aux cordes colorées et pince les cordes',
+      },
+      {
+        image: 'chevet-harpe.jpg',
+        alt: 'Deux photos côte à côte : une résidente alitée lève la main, et une harpiste joue de la harpe à son chevet',
       },
     ],
     details: details(
